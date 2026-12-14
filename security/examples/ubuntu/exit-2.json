@@ -1,0 +1,2122 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "vulnminer_version": "2.1.0",
+    "model_version": "2.0.1",
+    "model_artifact_sha256": {
+      "binary_classifier.joblib": "957e2c1d289ef641fe351d944fa21dcb556dc88a3d84a0de239ba7bbf3d604ff",
+      "multilabel_classifier.joblib": "9aa9d9390d9bca16b40813ec2c9f26abe486bcc17cd9dfa496ab7b13fe729850"
+    },
+    "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+    "head_sha": "4159ea1b8fb8aa070a48cf25f175256425b995a0",
+    "base_sha": "25961845fe9cf50423fe139176cadd0efc626862",
+    "merge_base_sha": "25961845fe9cf50423fe139176cadd0efc626862",
+    "project": "",
+    "mode": "incremental",
+    "standards": [
+      "owasp2025",
+      "api2023"
+    ],
+    "policy": {
+      "version": 1,
+      "sha256": "fcf96a659b422709f083ca45c72fdd6234bc01794755591a1dc3d5f00de6b538",
+      "pending_review": "by_severity",
+      "uncategorized": "block",
+      "analysis_errors": "error",
+      "unsupported_files": "warn",
+      "incomplete_analysis": "error",
+      "blocking_severities": [
+        "critical",
+        "high"
+      ],
+      "preexisting_blocking_severities": []
+    },
+    "started_at_utc": "2026-12-08T13:29:47.715644+00:00",
+    "repository": "espe/demo-ci",
+    "pr_number": 1,
+    "source_branch": null,
+    "target_branch": null,
+    "actor": null,
+    "run_id": null,
+    "duration_seconds": 1.4358
+  },
+  "scope": {
+    "reason": "cross_component_or_uncertain_change",
+    "identified_components": [
+      {
+        "name": "api-gateway",
+        "path": "api-gateway",
+        "languages": [
+          "javascript",
+          "json"
+        ],
+        "framework": "Express, Node.js",
+        "total_files": 2,
+        "role": "servicio"
+      },
+      {
+        "name": "order-service",
+        "path": "order-service",
+        "languages": [
+          "python",
+          "requirements"
+        ],
+        "framework": "FastAPI, Python",
+        "total_files": 3,
+        "role": "servicio"
+      },
+      {
+        "name": "product-service",
+        "path": "product-service",
+        "languages": [
+          "dockerfile",
+          "java",
+          "xml",
+          "yaml"
+        ],
+        "framework": "Docker, Maven",
+        "total_files": 3,
+        "role": "servicio"
+      },
+      {
+        "name": "user-service",
+        "path": "user-service",
+        "languages": [
+          "javascript",
+          "json"
+        ],
+        "framework": "Express, Node.js",
+        "total_files": 2,
+        "role": "servicio"
+      },
+      {
+        "name": "root-service",
+        "path": ".",
+        "languages": [
+          "yaml"
+        ],
+        "framework": "Docker Compose",
+        "total_files": 1,
+        "role": "orquestación"
+      }
+    ],
+    "analyzed_component_paths": [
+      "api-gateway",
+      "order-service",
+      "product-service",
+      "user-service",
+      "."
+    ]
+  },
+  "files": {
+    "changes": [
+      {
+        "path": "local_config.yml",
+        "status": "modified",
+        "kind": "configuration",
+        "previous_path": null,
+        "previous_kind": null
+      }
+    ],
+    "analyzed_directly": [],
+    "analyzed_by_context": [
+      "api-gateway/package.json",
+      "api-gateway/src/gateway.js",
+      "docker-compose.yml",
+      "order-service/app/main.py",
+      "order-service/app/security.py",
+      "order-service/requirements.txt",
+      "product-service/Dockerfile",
+      "product-service/pom.xml",
+      "product-service/src/application.yml",
+      "user-service/package.json",
+      "user-service/src/users.controller.js"
+    ],
+    "excluded": [
+      {
+        "path": "local_config.yml",
+        "reason": "Error de análisis"
+      }
+    ],
+    "unsupported": [],
+    "deleted": []
+  },
+  "findings": [
+    {
+      "id": "f7939c3b7c852dcba0717b10",
+      "service": "api-gateway",
+      "file": "api-gateway/package.json",
+      "line": 1,
+      "line_end": 11,
+      "column": 1,
+      "language": "json",
+      "description": "Posible hallazgo asociado a Diseño inseguro (Insecure Design).",
+      "evidence": "Bloque de configuración.",
+      "owasp_web": "A06:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A06:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A06:2025": 0.5367
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.5712,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Revise los límites de confianza y los controles con un modelo de amenazas.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "a6ed29998a6c71d383b01cbb91f445b2ec1e0862eda1f211dc8b5e8c5f64bd5e",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "eed24878c942003bb9dca125",
+      "service": "api-gateway",
+      "file": "api-gateway/src/gateway.js",
+      "line": 6,
+      "line_end": 9,
+      "column": 1,
+      "language": "javascript",
+      "description": "Posible hallazgo asociado a Configuración de seguridad incorrecta (Security Misconfiguration).",
+      "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+      "owasp_web": "A02:2025",
+      "owasp_api": "API8:2023",
+      "owasp_web_categories": [
+        "A02:2025"
+      ],
+      "owasp_api_categories": [
+        "API8:2023"
+      ],
+      "category_scores": {
+        "A02:2025": 0.6919,
+        "API8:2023": 0.7548
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.8177,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Revise CORS, exposición de interfaces y configuración de diagnóstico en producción.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "6be522f8083d62b1950183ea810c2e96cce25f8f39a204ef4ea06b7517b6b4ea",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "965e3bfc55ad29b5f9c56923",
+      "service": "api-gateway",
+      "file": "api-gateway/src/gateway.js",
+      "line": 11,
+      "line_end": 11,
+      "column": 1,
+      "language": "javascript",
+      "description": "Posible hallazgo asociado a Inyección (Injection).",
+      "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+      "owasp_web": "A05:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A05:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A05:2025": 0.553
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.5226,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "5370da41f3beb6c4dcc2949c262f478da6d5f3cf78797b9a1c91d1bc01259ae7",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "261a7080380f159cd5880a53",
+      "service": "api-gateway",
+      "file": "api-gateway/src/gateway.js",
+      "line": 14,
+      "line_end": 16,
+      "column": 1,
+      "language": "javascript",
+      "description": "Posible hallazgo asociado a Configuración de seguridad incorrecta (Security Misconfiguration).",
+      "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+      "owasp_web": "A02:2025",
+      "owasp_api": "API8:2023",
+      "owasp_web_categories": [
+        "A02:2025"
+      ],
+      "owasp_api_categories": [
+        "API8:2023",
+        "API1:2023"
+      ],
+      "category_scores": {
+        "A02:2025": 0.7038,
+        "API1:2023": 0.6289,
+        "API8:2023": 0.7568
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.7852,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Revise CORS, exposición de interfaces y configuración de diagnóstico en producción.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "56b5ce4e8d165048a9e7220d6c7343ec0788f4cdad4d87bca63b9bafe2c96ae0",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "183cc80b10281ad3f8408208",
+      "service": "api-gateway",
+      "file": "api-gateway/src/gateway.js",
+      "line": 1,
+      "line_end": 3,
+      "column": 1,
+      "language": "javascript",
+      "description": "Posible hallazgo. La categoría queda pendiente de revisión.",
+      "evidence": "Unidad de código estático.",
+      "owasp_web": "None",
+      "owasp_api": "None",
+      "owasp_web_categories": [],
+      "owasp_api_categories": [],
+      "category_scores": {},
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.4698,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Revise el flujo de datos y la configuración efectiva antes de clasificar el fragmento.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "2a037f5e097119c04a0265a60f19cdbd6a7768d410c07e8c9d7b38872e8102b9",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": true,
+      "blocking_reasons": [
+        "uncategorized_finding"
+      ]
+    },
+    {
+      "id": "af9906fb2bf8c28ea44630c3",
+      "service": "order-service",
+      "file": "order-service/app/main.py",
+      "line": 25,
+      "line_end": 35,
+      "column": 1,
+      "language": "python",
+      "description": "Posible hallazgo asociado a Configuración de seguridad incorrecta (Security Misconfiguration).",
+      "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+      "owasp_web": "A10:2025",
+      "owasp_api": "API8:2023",
+      "owasp_web_categories": [
+        "A10:2025"
+      ],
+      "owasp_api_categories": [
+        "API8:2023"
+      ],
+      "category_scores": {
+        "A10:2025": 0.7416,
+        "API8:2023": 0.7225
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.7433,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Revise CORS, exposición de interfaces y configuración de diagnóstico en producción.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "9f5893a9b0295018da655d59da07f29395609505dbe965f0084cfabb90ba5125",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "0a0c172d0754b8db6125db22",
+      "service": "order-service",
+      "file": "order-service/app/main.py",
+      "line": 6,
+      "line_end": 6,
+      "column": 1,
+      "language": "python",
+      "description": "Posible hallazgo asociado a Inyección (Injection).",
+      "evidence": "Unidad de código estático.",
+      "owasp_web": "A05:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A05:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A05:2025": 0.5782
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.5354,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "4659dc0899d299078ae1ebb344f2c64c1c131d6e42b0b1545d79bce0615fdb9d",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "aae345a65f8240fbcdf8f56c",
+      "service": "order-service",
+      "file": "order-service/app/security.py",
+      "line": 8,
+      "line_end": 9,
+      "column": 1,
+      "language": "python",
+      "description": "Posible hallazgo asociado a Fallas criptográficas (Cryptographic Failures).",
+      "evidence": "Unidad de código estático.",
+      "owasp_web": "A04:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A04:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A04:2025": 0.7906
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.6669,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Utilice primitivas criptográficas adecuadas al propósito y revise la gestión de claves.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "f0b370b3f20b48176af05bd95a35d6bb8bb22893abfcecf301505e15e8501045",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "eb9cbced27513ba6479d40b5",
+      "service": "order-service",
+      "file": "order-service/app/security.py",
+      "line": 12,
+      "line_end": 16,
+      "column": 1,
+      "language": "python",
+      "description": "Posible hallazgo asociado a Autorización incorrecta a nivel de objeto (Broken Object Level Authorization - BOLA).",
+      "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+      "owasp_web": "A08:2025",
+      "owasp_api": "API1:2023",
+      "owasp_web_categories": [
+        "A08:2025"
+      ],
+      "owasp_api_categories": [
+        "API1:2023"
+      ],
+      "category_scores": {
+        "A08:2025": 0.6408,
+        "API1:2023": 0.6076
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.8086,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Valide el derecho de acceso al objeto solicitado utilizando la identidad autenticada.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "e9bc405eb22706f61494ea082c0a181d20a40f7a274c49ce5a223eac465f0651",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "3a1a6a14f8f34d6fddd888c7",
+      "service": "order-service",
+      "file": "order-service/app/security.py",
+      "line": 1,
+      "line_end": 3,
+      "column": 1,
+      "language": "python",
+      "description": "Posible hallazgo asociado a Pérdida de control de acceso (Broken Access Control).",
+      "evidence": "Unidad de código estático.",
+      "owasp_web": "A01:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A01:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A01:2025": 0.5062
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.5715,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Compruebe la autorización para cada objeto y operación en el servidor.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "a09bad8c0e46916942c96e63896f42dcf7049b99a4c9384be852902bb6a3d6a1",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "97980853af0867e5f647a664",
+      "service": "order-service",
+      "file": "order-service/app/security.py",
+      "line": 5,
+      "line_end": 5,
+      "column": 1,
+      "language": "python",
+      "description": "Posible hallazgo asociado a Inyección (Injection).",
+      "evidence": "Unidad de código estático.",
+      "owasp_web": "A05:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A05:2025",
+        "A01:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A01:2025": 0.4198,
+        "A05:2025": 0.5421
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.54,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "bbc9b6a6b2cde574c5802efdb236c78cb2976750f40c34858947c0bc3665d94a",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "df70bf7d37e95963677d3f9a",
+      "service": "product-service",
+      "file": "product-service/Dockerfile",
+      "line": 5,
+      "line_end": 5,
+      "column": 1,
+      "language": "dockerfile",
+      "description": "Posible hallazgo asociado a Pérdida de control de acceso (Broken Access Control).",
+      "evidence": "Bloque de configuración.",
+      "owasp_web": "A01:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A01:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A01:2025": 0.6515
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.5383,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Compruebe la autorización para cada objeto y operación en el servidor.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "1a94ca42d22ac08144e2660d8383acd8df0895d389d68fc56b24e6308e971865",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "3d558f81cd127aec5a90bfcc",
+      "service": "product-service",
+      "file": "product-service/src/application.yml",
+      "line": 1,
+      "line_end": 2,
+      "column": 1,
+      "language": "yaml",
+      "description": "Posible hallazgo asociado a Inyección (Injection).",
+      "evidence": "Bloque de configuración.",
+      "owasp_web": "A05:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A05:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A05:2025": 0.5937
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.5546,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "6e0cbad26ec4df6958983a2d3bfe72e8e02f03b257954fdbe4c69cb207a281f4",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "a8fd4e5eb870e6455fa268f3",
+      "service": "product-service",
+      "file": "product-service/src/application.yml",
+      "line": 4,
+      "line_end": 6,
+      "column": 1,
+      "language": "yaml",
+      "description": "Posible hallazgo asociado a Inyección (Injection).",
+      "evidence": "Bloque de configuración.",
+      "owasp_web": "A05:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A05:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A05:2025": 0.5339
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.4692,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "6e0cbad26ec4df6958983a2d3bfe72e8e02f03b257954fdbe4c69cb207a281f4",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "190a869b8810851bf4472535",
+      "service": "product-service",
+      "file": "product-service/src/application.yml",
+      "line": 10,
+      "line_end": 10,
+      "column": 1,
+      "language": "yaml",
+      "description": "Posible hallazgo asociado a Configuración de seguridad incorrecta (Security Misconfiguration).",
+      "evidence": "Bloque de configuración. Contexto HTTP detectado por el analizador. Pista sintáctica corroborada por la clasificación: CWE-942.",
+      "owasp_web": "A02:2025",
+      "owasp_api": "API8:2023",
+      "owasp_web_categories": [
+        "A02:2025"
+      ],
+      "owasp_api_categories": [
+        "API8:2023"
+      ],
+      "category_scores": {
+        "A02:2025": 0.7423,
+        "API8:2023": 0.7961
+      },
+      "cwe": "CWE-942",
+      "confidence": 0.8377,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Media",
+      "severity_justification": "El efecto de la política CORS depende de la exposición del recurso y de su autenticación.",
+      "recommendation": "Revise CORS, exposición de interfaces y configuración de diagnóstico en producción.",
+      "verification_status": "Requiere verificación",
+      "code_snippet": "",
+      "fingerprint": "8a4ee8f17efe035596bfe4aa7fedb6a0be4f4611e1b84836e0c549aa8f374416",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "1ef4fbcde51d3bd4a62ae9ae",
+      "service": "user-service",
+      "file": "user-service/package.json",
+      "line": 1,
+      "line_end": 11,
+      "column": 1,
+      "language": "json",
+      "description": "Posible hallazgo asociado a Diseño inseguro (Insecure Design).",
+      "evidence": "Bloque de configuración.",
+      "owasp_web": "A06:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A06:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A06:2025": 0.5346
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.5691,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Revise los límites de confianza y los controles con un modelo de amenazas.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "affeeab80103468c972040c996e2472181cefed04ba8ed3353920d8cc59a29d8",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "5a701c3fce1857889def53b4",
+      "service": "user-service",
+      "file": "user-service/src/users.controller.js",
+      "line": 9,
+      "line_end": 14,
+      "column": 1,
+      "language": "javascript",
+      "description": "Posible hallazgo asociado a Autorización incorrecta a nivel de objeto (Broken Object Level Authorization - BOLA).",
+      "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+      "owasp_web": "None",
+      "owasp_api": "API1:2023",
+      "owasp_web_categories": [],
+      "owasp_api_categories": [
+        "API1:2023"
+      ],
+      "category_scores": {
+        "API1:2023": 0.6471
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.5047,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Valide el derecho de acceso al objeto solicitado utilizando la identidad autenticada.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "350f7ed96142a84f578133320b224ef31e8158c3ffb85fc1b619de69461fddb1",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "8d470e77fe5b2fcaa381f353",
+      "service": "user-service",
+      "file": "user-service/src/users.controller.js",
+      "line": 17,
+      "line_end": 22,
+      "column": 1,
+      "language": "javascript",
+      "description": "Posible hallazgo asociado a Autorización incorrecta a nivel de objeto (Broken Object Level Authorization - BOLA).",
+      "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+      "owasp_web": "None",
+      "owasp_api": "API1:2023",
+      "owasp_web_categories": [],
+      "owasp_api_categories": [
+        "API1:2023"
+      ],
+      "category_scores": {
+        "API1:2023": 0.6344
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.4718,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Valide el derecho de acceso al objeto solicitado utilizando la identidad autenticada.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "350f7ed96142a84f578133320b224ef31e8158c3ffb85fc1b619de69461fddb1",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "9461fa4b8243da8f4e65fefa",
+      "service": "user-service",
+      "file": "user-service/src/users.controller.js",
+      "line": 5,
+      "line_end": 6,
+      "column": 1,
+      "language": "javascript",
+      "description": "Posible hallazgo asociado a Autenticación incorrecta (Broken Authentication).",
+      "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+      "owasp_web": "A07:2025",
+      "owasp_api": "API2:2023",
+      "owasp_web_categories": [
+        "A07:2025"
+      ],
+      "owasp_api_categories": [
+        "API2:2023"
+      ],
+      "category_scores": {
+        "A07:2025": 0.6318,
+        "API2:2023": 0.5662
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.7957,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Revise los requisitos de autenticación y la validación de identidad, firma y expiración.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "2e449b57e619a90cf0d263d0dffd30b8875f4b2cc7f6728475e5001dc5352550",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "2aaa0e11dfb735ffb659d450",
+      "service": "root-service",
+      "file": "docker-compose.yml",
+      "line": 1,
+      "line_end": 1,
+      "column": 1,
+      "language": "yaml",
+      "description": "Posible hallazgo asociado a Inyección (Injection).",
+      "evidence": "Bloque de configuración.",
+      "owasp_web": "A05:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A05:2025",
+        "A06:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A05:2025": 0.5931,
+        "A06:2025": 0.5228
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.5412,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "c189e410e82210b383b6113b46999bc317e82996fa82c4395d83bc8e260704be",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "9d2b2ccd97ab523095242904",
+      "service": "root-service",
+      "file": "docker-compose.yml",
+      "line": 10,
+      "line_end": 10,
+      "column": 1,
+      "language": "yaml",
+      "description": "Posible hallazgo asociado a Pérdida de control de acceso (Broken Access Control).",
+      "evidence": "Bloque de configuración. Contexto HTTP detectado por el analizador.",
+      "owasp_web": "A01:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A01:2025",
+        "A05:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A01:2025": 0.6028,
+        "A05:2025": 0.544
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.5696,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Compruebe la autorización para cada objeto y operación en el servidor.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "7199358ce88cff8407655efe803db3ab4d662e028c19c12865a57f564dc6e2f2",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "9a2c615c967c032693a60d44",
+      "service": "root-service",
+      "file": "docker-compose.yml",
+      "line": 12,
+      "line_end": 18,
+      "column": 1,
+      "language": "yaml",
+      "description": "Posible hallazgo. La categoría queda pendiente de revisión.",
+      "evidence": "Bloque de configuración.",
+      "owasp_web": "None",
+      "owasp_api": "None",
+      "owasp_web_categories": [],
+      "owasp_api_categories": [],
+      "category_scores": {},
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.4782,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Revise el flujo de datos y la configuración efectiva antes de clasificar el fragmento.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "747cb60bc2e50b6c1568ee22d215807cd41d39ba9e9a0ad068be3701b3cc8a82",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": true,
+      "blocking_reasons": [
+        "uncategorized_finding"
+      ]
+    },
+    {
+      "id": "ec0a24c7755e73ee6e8ffc86",
+      "service": "root-service",
+      "file": "docker-compose.yml",
+      "line": 25,
+      "line_end": 25,
+      "column": 1,
+      "language": "yaml",
+      "description": "Posible hallazgo asociado a Configuración de seguridad incorrecta (Security Misconfiguration).",
+      "evidence": "Bloque de configuración. Pista sintáctica corroborada por la clasificación: CWE-489.",
+      "owasp_web": "A02:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A02:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A02:2025": 0.7678
+      },
+      "cwe": "CWE-489",
+      "confidence": 0.7635,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Media",
+      "severity_justification": "Activar depuración en producción podría exponer diagnósticos internos.",
+      "recommendation": "Compare la configuración con la política de producción y reduzca las exposiciones.",
+      "verification_status": "Requiere verificación",
+      "code_snippet": "",
+      "fingerprint": "f07bcfd031cfb0b75bc0b5a2c8277be7413cf5bcb1755ed109d8b519f2c0f2d6",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "69f0d63226a512197d6bdcac",
+      "service": "root-service",
+      "file": "docker-compose.yml",
+      "line": 28,
+      "line_end": 31,
+      "column": 1,
+      "language": "yaml",
+      "description": "Posible hallazgo asociado a Inyección (Injection).",
+      "evidence": "Bloque de configuración.",
+      "owasp_web": "A05:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A05:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A05:2025": 0.5405
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.537,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "08e12a2b5a769519f370b217ec87f9ba7e9804c89c92da1ab3cb8a5b9ca133d7",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    },
+    {
+      "id": "ba2f0d7ac73abcb328641d4d",
+      "service": "root-service",
+      "file": "docker-compose.yml",
+      "line": 37,
+      "line_end": 37,
+      "column": 1,
+      "language": "yaml",
+      "description": "Posible hallazgo asociado a Configuración de seguridad incorrecta (Security Misconfiguration).",
+      "evidence": "Bloque de configuración.",
+      "owasp_web": "A02:2025",
+      "owasp_api": "None",
+      "owasp_web_categories": [
+        "A02:2025"
+      ],
+      "owasp_api_categories": [],
+      "category_scores": {
+        "A02:2025": 0.7913
+      },
+      "cwe": "CWE-NoDefinida",
+      "confidence": 0.8245,
+      "confidence_type": "sigmoid_margin",
+      "severity": "Informativa",
+      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+      "recommendation": "Compare la configuración con la política de producción y reduzca las exposiciones.",
+      "verification_status": "Pendiente de revisión",
+      "code_snippet": "",
+      "fingerprint": "565b5f498599aaa29db0290b085de0b4ae803e1888b2f341fcacab40df0c9aa8",
+      "change_relation": "context",
+      "change_status": "unknown",
+      "previous_finding_id": null,
+      "blocking": false,
+      "blocking_reasons": []
+    }
+  ],
+  "comparison": {
+    "status": "incomplete",
+    "resolved_findings": [],
+    "unmatched_base_findings": [
+      {
+        "id": "f7939c3b7c852dcba0717b10",
+        "service": "api-gateway",
+        "file": "api-gateway/package.json",
+        "line": 1,
+        "line_end": 11,
+        "column": 1,
+        "language": "json",
+        "description": "Posible hallazgo asociado a Diseño inseguro (Insecure Design).",
+        "evidence": "Bloque de configuración.",
+        "owasp_web": "A06:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A06:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A06:2025": 0.5367
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.5712,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Revise los límites de confianza y los controles con un modelo de amenazas.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "a6ed29998a6c71d383b01cbb91f445b2ec1e0862eda1f211dc8b5e8c5f64bd5e",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "eed24878c942003bb9dca125",
+        "service": "api-gateway",
+        "file": "api-gateway/src/gateway.js",
+        "line": 6,
+        "line_end": 9,
+        "column": 1,
+        "language": "javascript",
+        "description": "Posible hallazgo asociado a Configuración de seguridad incorrecta (Security Misconfiguration).",
+        "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+        "owasp_web": "A02:2025",
+        "owasp_api": "API8:2023",
+        "owasp_web_categories": [
+          "A02:2025"
+        ],
+        "owasp_api_categories": [
+          "API8:2023"
+        ],
+        "category_scores": {
+          "A02:2025": 0.6919,
+          "API8:2023": 0.7548
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.8177,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Revise CORS, exposición de interfaces y configuración de diagnóstico en producción.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "6be522f8083d62b1950183ea810c2e96cce25f8f39a204ef4ea06b7517b6b4ea",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "965e3bfc55ad29b5f9c56923",
+        "service": "api-gateway",
+        "file": "api-gateway/src/gateway.js",
+        "line": 11,
+        "line_end": 11,
+        "column": 1,
+        "language": "javascript",
+        "description": "Posible hallazgo asociado a Inyección (Injection).",
+        "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+        "owasp_web": "A05:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A05:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A05:2025": 0.553
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.5226,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "5370da41f3beb6c4dcc2949c262f478da6d5f3cf78797b9a1c91d1bc01259ae7",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "261a7080380f159cd5880a53",
+        "service": "api-gateway",
+        "file": "api-gateway/src/gateway.js",
+        "line": 14,
+        "line_end": 16,
+        "column": 1,
+        "language": "javascript",
+        "description": "Posible hallazgo asociado a Configuración de seguridad incorrecta (Security Misconfiguration).",
+        "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+        "owasp_web": "A02:2025",
+        "owasp_api": "API8:2023",
+        "owasp_web_categories": [
+          "A02:2025"
+        ],
+        "owasp_api_categories": [
+          "API8:2023",
+          "API1:2023"
+        ],
+        "category_scores": {
+          "A02:2025": 0.7038,
+          "API1:2023": 0.6289,
+          "API8:2023": 0.7568
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.7852,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Revise CORS, exposición de interfaces y configuración de diagnóstico en producción.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "56b5ce4e8d165048a9e7220d6c7343ec0788f4cdad4d87bca63b9bafe2c96ae0",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "183cc80b10281ad3f8408208",
+        "service": "api-gateway",
+        "file": "api-gateway/src/gateway.js",
+        "line": 1,
+        "line_end": 3,
+        "column": 1,
+        "language": "javascript",
+        "description": "Posible hallazgo. La categoría queda pendiente de revisión.",
+        "evidence": "Unidad de código estático.",
+        "owasp_web": "None",
+        "owasp_api": "None",
+        "owasp_web_categories": [],
+        "owasp_api_categories": [],
+        "category_scores": {},
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.4698,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Revise el flujo de datos y la configuración efectiva antes de clasificar el fragmento.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "2a037f5e097119c04a0265a60f19cdbd6a7768d410c07e8c9d7b38872e8102b9",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "af9906fb2bf8c28ea44630c3",
+        "service": "order-service",
+        "file": "order-service/app/main.py",
+        "line": 25,
+        "line_end": 35,
+        "column": 1,
+        "language": "python",
+        "description": "Posible hallazgo asociado a Configuración de seguridad incorrecta (Security Misconfiguration).",
+        "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+        "owasp_web": "A10:2025",
+        "owasp_api": "API8:2023",
+        "owasp_web_categories": [
+          "A10:2025"
+        ],
+        "owasp_api_categories": [
+          "API8:2023"
+        ],
+        "category_scores": {
+          "A10:2025": 0.7416,
+          "API8:2023": 0.7225
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.7433,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Revise CORS, exposición de interfaces y configuración de diagnóstico en producción.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "9f5893a9b0295018da655d59da07f29395609505dbe965f0084cfabb90ba5125",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "0a0c172d0754b8db6125db22",
+        "service": "order-service",
+        "file": "order-service/app/main.py",
+        "line": 6,
+        "line_end": 6,
+        "column": 1,
+        "language": "python",
+        "description": "Posible hallazgo asociado a Inyección (Injection).",
+        "evidence": "Unidad de código estático.",
+        "owasp_web": "A05:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A05:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A05:2025": 0.5782
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.5354,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "4659dc0899d299078ae1ebb344f2c64c1c131d6e42b0b1545d79bce0615fdb9d",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "aae345a65f8240fbcdf8f56c",
+        "service": "order-service",
+        "file": "order-service/app/security.py",
+        "line": 8,
+        "line_end": 9,
+        "column": 1,
+        "language": "python",
+        "description": "Posible hallazgo asociado a Fallas criptográficas (Cryptographic Failures).",
+        "evidence": "Unidad de código estático.",
+        "owasp_web": "A04:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A04:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A04:2025": 0.7906
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.6669,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Utilice primitivas criptográficas adecuadas al propósito y revise la gestión de claves.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "f0b370b3f20b48176af05bd95a35d6bb8bb22893abfcecf301505e15e8501045",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "eb9cbced27513ba6479d40b5",
+        "service": "order-service",
+        "file": "order-service/app/security.py",
+        "line": 12,
+        "line_end": 16,
+        "column": 1,
+        "language": "python",
+        "description": "Posible hallazgo asociado a Autorización incorrecta a nivel de objeto (Broken Object Level Authorization - BOLA).",
+        "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+        "owasp_web": "A08:2025",
+        "owasp_api": "API1:2023",
+        "owasp_web_categories": [
+          "A08:2025"
+        ],
+        "owasp_api_categories": [
+          "API1:2023"
+        ],
+        "category_scores": {
+          "A08:2025": 0.6408,
+          "API1:2023": 0.6076
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.8086,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Valide el derecho de acceso al objeto solicitado utilizando la identidad autenticada.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "e9bc405eb22706f61494ea082c0a181d20a40f7a274c49ce5a223eac465f0651",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "3a1a6a14f8f34d6fddd888c7",
+        "service": "order-service",
+        "file": "order-service/app/security.py",
+        "line": 1,
+        "line_end": 3,
+        "column": 1,
+        "language": "python",
+        "description": "Posible hallazgo asociado a Pérdida de control de acceso (Broken Access Control).",
+        "evidence": "Unidad de código estático.",
+        "owasp_web": "A01:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A01:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A01:2025": 0.5062
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.5715,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Compruebe la autorización para cada objeto y operación en el servidor.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "a09bad8c0e46916942c96e63896f42dcf7049b99a4c9384be852902bb6a3d6a1",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "97980853af0867e5f647a664",
+        "service": "order-service",
+        "file": "order-service/app/security.py",
+        "line": 5,
+        "line_end": 5,
+        "column": 1,
+        "language": "python",
+        "description": "Posible hallazgo asociado a Inyección (Injection).",
+        "evidence": "Unidad de código estático.",
+        "owasp_web": "A05:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A05:2025",
+          "A01:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A01:2025": 0.4198,
+          "A05:2025": 0.5421
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.54,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "bbc9b6a6b2cde574c5802efdb236c78cb2976750f40c34858947c0bc3665d94a",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "df70bf7d37e95963677d3f9a",
+        "service": "product-service",
+        "file": "product-service/Dockerfile",
+        "line": 5,
+        "line_end": 5,
+        "column": 1,
+        "language": "dockerfile",
+        "description": "Posible hallazgo asociado a Pérdida de control de acceso (Broken Access Control).",
+        "evidence": "Bloque de configuración.",
+        "owasp_web": "A01:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A01:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A01:2025": 0.6515
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.5383,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Compruebe la autorización para cada objeto y operación en el servidor.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "1a94ca42d22ac08144e2660d8383acd8df0895d389d68fc56b24e6308e971865",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "3d558f81cd127aec5a90bfcc",
+        "service": "product-service",
+        "file": "product-service/src/application.yml",
+        "line": 1,
+        "line_end": 2,
+        "column": 1,
+        "language": "yaml",
+        "description": "Posible hallazgo asociado a Inyección (Injection).",
+        "evidence": "Bloque de configuración.",
+        "owasp_web": "A05:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A05:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A05:2025": 0.5937
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.5546,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "6e0cbad26ec4df6958983a2d3bfe72e8e02f03b257954fdbe4c69cb207a281f4",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "a8fd4e5eb870e6455fa268f3",
+        "service": "product-service",
+        "file": "product-service/src/application.yml",
+        "line": 4,
+        "line_end": 6,
+        "column": 1,
+        "language": "yaml",
+        "description": "Posible hallazgo asociado a Inyección (Injection).",
+        "evidence": "Bloque de configuración.",
+        "owasp_web": "A05:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A05:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A05:2025": 0.5339
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.4692,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "6e0cbad26ec4df6958983a2d3bfe72e8e02f03b257954fdbe4c69cb207a281f4",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "190a869b8810851bf4472535",
+        "service": "product-service",
+        "file": "product-service/src/application.yml",
+        "line": 10,
+        "line_end": 10,
+        "column": 1,
+        "language": "yaml",
+        "description": "Posible hallazgo asociado a Configuración de seguridad incorrecta (Security Misconfiguration).",
+        "evidence": "Bloque de configuración. Contexto HTTP detectado por el analizador. Pista sintáctica corroborada por la clasificación: CWE-942.",
+        "owasp_web": "A02:2025",
+        "owasp_api": "API8:2023",
+        "owasp_web_categories": [
+          "A02:2025"
+        ],
+        "owasp_api_categories": [
+          "API8:2023"
+        ],
+        "category_scores": {
+          "A02:2025": 0.7423,
+          "API8:2023": 0.7961
+        },
+        "cwe": "CWE-942",
+        "confidence": 0.8377,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Media",
+        "severity_justification": "El efecto de la política CORS depende de la exposición del recurso y de su autenticación.",
+        "recommendation": "Revise CORS, exposición de interfaces y configuración de diagnóstico en producción.",
+        "verification_status": "Requiere verificación",
+        "code_snippet": "",
+        "fingerprint": "8a4ee8f17efe035596bfe4aa7fedb6a0be4f4611e1b84836e0c549aa8f374416",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "1ef4fbcde51d3bd4a62ae9ae",
+        "service": "user-service",
+        "file": "user-service/package.json",
+        "line": 1,
+        "line_end": 11,
+        "column": 1,
+        "language": "json",
+        "description": "Posible hallazgo asociado a Diseño inseguro (Insecure Design).",
+        "evidence": "Bloque de configuración.",
+        "owasp_web": "A06:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A06:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A06:2025": 0.5346
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.5691,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Revise los límites de confianza y los controles con un modelo de amenazas.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "affeeab80103468c972040c996e2472181cefed04ba8ed3353920d8cc59a29d8",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "5a701c3fce1857889def53b4",
+        "service": "user-service",
+        "file": "user-service/src/users.controller.js",
+        "line": 9,
+        "line_end": 14,
+        "column": 1,
+        "language": "javascript",
+        "description": "Posible hallazgo asociado a Autorización incorrecta a nivel de objeto (Broken Object Level Authorization - BOLA).",
+        "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+        "owasp_web": "None",
+        "owasp_api": "API1:2023",
+        "owasp_web_categories": [],
+        "owasp_api_categories": [
+          "API1:2023"
+        ],
+        "category_scores": {
+          "API1:2023": 0.6471
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.5047,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Valide el derecho de acceso al objeto solicitado utilizando la identidad autenticada.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "350f7ed96142a84f578133320b224ef31e8158c3ffb85fc1b619de69461fddb1",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "8d470e77fe5b2fcaa381f353",
+        "service": "user-service",
+        "file": "user-service/src/users.controller.js",
+        "line": 17,
+        "line_end": 22,
+        "column": 1,
+        "language": "javascript",
+        "description": "Posible hallazgo asociado a Autorización incorrecta a nivel de objeto (Broken Object Level Authorization - BOLA).",
+        "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+        "owasp_web": "None",
+        "owasp_api": "API1:2023",
+        "owasp_web_categories": [],
+        "owasp_api_categories": [
+          "API1:2023"
+        ],
+        "category_scores": {
+          "API1:2023": 0.6344
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.4718,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Valide el derecho de acceso al objeto solicitado utilizando la identidad autenticada.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "350f7ed96142a84f578133320b224ef31e8158c3ffb85fc1b619de69461fddb1",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "9461fa4b8243da8f4e65fefa",
+        "service": "user-service",
+        "file": "user-service/src/users.controller.js",
+        "line": 5,
+        "line_end": 6,
+        "column": 1,
+        "language": "javascript",
+        "description": "Posible hallazgo asociado a Autenticación incorrecta (Broken Authentication).",
+        "evidence": "Unidad de código estático. Contexto HTTP detectado por el analizador.",
+        "owasp_web": "A07:2025",
+        "owasp_api": "API2:2023",
+        "owasp_web_categories": [
+          "A07:2025"
+        ],
+        "owasp_api_categories": [
+          "API2:2023"
+        ],
+        "category_scores": {
+          "A07:2025": 0.6318,
+          "API2:2023": 0.5662
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.7957,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Revise los requisitos de autenticación y la validación de identidad, firma y expiración.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "2e449b57e619a90cf0d263d0dffd30b8875f4b2cc7f6728475e5001dc5352550",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "2aaa0e11dfb735ffb659d450",
+        "service": "root-service",
+        "file": "docker-compose.yml",
+        "line": 1,
+        "line_end": 1,
+        "column": 1,
+        "language": "yaml",
+        "description": "Posible hallazgo asociado a Inyección (Injection).",
+        "evidence": "Bloque de configuración.",
+        "owasp_web": "A05:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A05:2025",
+          "A06:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A05:2025": 0.5931,
+          "A06:2025": 0.5228
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.5412,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "c189e410e82210b383b6113b46999bc317e82996fa82c4395d83bc8e260704be",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "9d2b2ccd97ab523095242904",
+        "service": "root-service",
+        "file": "docker-compose.yml",
+        "line": 10,
+        "line_end": 10,
+        "column": 1,
+        "language": "yaml",
+        "description": "Posible hallazgo asociado a Pérdida de control de acceso (Broken Access Control).",
+        "evidence": "Bloque de configuración. Contexto HTTP detectado por el analizador.",
+        "owasp_web": "A01:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A01:2025",
+          "A05:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A01:2025": 0.6028,
+          "A05:2025": 0.544
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.5696,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Compruebe la autorización para cada objeto y operación en el servidor.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "7199358ce88cff8407655efe803db3ab4d662e028c19c12865a57f564dc6e2f2",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "9a2c615c967c032693a60d44",
+        "service": "root-service",
+        "file": "docker-compose.yml",
+        "line": 12,
+        "line_end": 18,
+        "column": 1,
+        "language": "yaml",
+        "description": "Posible hallazgo. La categoría queda pendiente de revisión.",
+        "evidence": "Bloque de configuración.",
+        "owasp_web": "None",
+        "owasp_api": "None",
+        "owasp_web_categories": [],
+        "owasp_api_categories": [],
+        "category_scores": {},
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.4782,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Revise el flujo de datos y la configuración efectiva antes de clasificar el fragmento.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "747cb60bc2e50b6c1568ee22d215807cd41d39ba9e9a0ad068be3701b3cc8a82",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "ec0a24c7755e73ee6e8ffc86",
+        "service": "root-service",
+        "file": "docker-compose.yml",
+        "line": 25,
+        "line_end": 25,
+        "column": 1,
+        "language": "yaml",
+        "description": "Posible hallazgo asociado a Configuración de seguridad incorrecta (Security Misconfiguration).",
+        "evidence": "Bloque de configuración. Pista sintáctica corroborada por la clasificación: CWE-489.",
+        "owasp_web": "A02:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A02:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A02:2025": 0.7678
+        },
+        "cwe": "CWE-489",
+        "confidence": 0.7635,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Media",
+        "severity_justification": "Activar depuración en producción podría exponer diagnósticos internos.",
+        "recommendation": "Compare la configuración con la política de producción y reduzca las exposiciones.",
+        "verification_status": "Requiere verificación",
+        "code_snippet": "",
+        "fingerprint": "f07bcfd031cfb0b75bc0b5a2c8277be7413cf5bcb1755ed109d8b519f2c0f2d6",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "69f0d63226a512197d6bdcac",
+        "service": "root-service",
+        "file": "docker-compose.yml",
+        "line": 28,
+        "line_end": 31,
+        "column": 1,
+        "language": "yaml",
+        "description": "Posible hallazgo asociado a Inyección (Injection).",
+        "evidence": "Bloque de configuración.",
+        "owasp_web": "A05:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A05:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A05:2025": 0.5405
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.537,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "08e12a2b5a769519f370b217ec87f9ba7e9804c89c92da1ab3cb8a5b9ca133d7",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "ba2f0d7ac73abcb328641d4d",
+        "service": "root-service",
+        "file": "docker-compose.yml",
+        "line": 37,
+        "line_end": 37,
+        "column": 1,
+        "language": "yaml",
+        "description": "Posible hallazgo asociado a Configuración de seguridad incorrecta (Security Misconfiguration).",
+        "evidence": "Bloque de configuración.",
+        "owasp_web": "A02:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A02:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A02:2025": 0.7913
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.8245,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Compare la configuración con la política de producción y reduzca las exposiciones.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "565b5f498599aaa29db0290b085de0b4ae803e1888b2f341fcacab40df0c9aa8",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      },
+      {
+        "id": "250b50b26635bef9864af774",
+        "service": "root-service",
+        "file": "local_config.yml",
+        "line": 1,
+        "line_end": 1,
+        "column": 1,
+        "language": "yaml",
+        "description": "Posible hallazgo asociado a Inyección (Injection).",
+        "evidence": "Bloque de configuración.",
+        "owasp_web": "A05:2025",
+        "owasp_api": "None",
+        "owasp_web_categories": [
+          "A05:2025"
+        ],
+        "owasp_api_categories": [],
+        "category_scores": {
+          "A05:2025": 0.5711
+        },
+        "cwe": "CWE-NoDefinida",
+        "confidence": 0.5234,
+        "confidence_type": "sigmoid_margin",
+        "severity": "Informativa",
+        "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
+        "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
+        "verification_status": "Pendiente de revisión",
+        "code_snippet": "",
+        "fingerprint": "167724b17ec2894d28f64aa407079eea884df467ae5267d9629f5dd97403e601",
+        "change_relation": "baseline",
+        "change_status": "unknown",
+        "previous_finding_id": null
+      }
+    ],
+    "analyzed_paths": [
+      "api-gateway/package.json",
+      "api-gateway/src/gateway.js",
+      "docker-compose.yml",
+      "local_config.yml",
+      "order-service/app/main.py",
+      "order-service/app/security.py",
+      "order-service/requirements.txt",
+      "product-service/Dockerfile",
+      "product-service/pom.xml",
+      "product-service/src/application.yml",
+      "user-service/package.json",
+      "user-service/src/users.controller.js"
+    ],
+    "excluded": [],
+    "unsupported": [],
+    "analysis_errors": [],
+    "incomplete_paths": []
+  },
+  "result": {
+    "errors": [
+      {
+        "stage": "head",
+        "code": "analysis_error",
+        "reason": "Configuración yaml inválida o demasiado anidada",
+        "path": "local_config.yml"
+      }
+    ],
+    "warnings": [],
+    "limitations": [
+      "La decisión corresponde al control VULNMINER. El modelo puede producir falsos positivos y negativos.",
+      "La ampliación contextual opera por microservicio o proyecto. Carece de un grafo entre archivos.",
+      "La comparación contrapone predicciones. El estado resuelto indica que la predicción ya no aparece.",
+      "La evidencia de CI describe señales estáticas y omite fragmentos de código."
+    ],
+    "unevaluated_categories": [
+      {
+        "id": "A02:2025",
+        "name": "Configuración de seguridad incorrecta (Security Misconfiguration)",
+        "description": "Configuraciones inseguras por defecto, puertos abiertos innecesariamente, encabezados HTTP ausentes, modo depuración activado o políticas CORS permisivas.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": [
+          "CWE-5",
+          "CWE-11",
+          "CWE-13",
+          "CWE-15",
+          "CWE-260",
+          "CWE-315",
+          "CWE-489",
+          "CWE-526",
+          "CWE-547",
+          "CWE-611",
+          "CWE-614",
+          "CWE-776",
+          "CWE-942",
+          "CWE-1004",
+          "CWE-1174"
+        ],
+        "reference": "https://cwe.mitre.org/data/definitions/1437.html",
+        "evaluation_status": "no_evaluada",
+        "reason": "La categoría carece de positivos en la prueba reservada."
+      },
+      {
+        "id": "A03:2025",
+        "name": "Fallas en la cadena de suministro de software (Software Supply Chain Failures)",
+        "description": "Uso de dependencias con vulnerabilidades conocidas o componentes desactualizados sin firma de integridad.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": [
+          "CWE-447",
+          "CWE-477",
+          "CWE-1104",
+          "CWE-1329",
+          "CWE-1395"
+        ],
+        "reference": "https://cwe.mitre.org/data/definitions/1438.html",
+        "evaluation_status": "no_evaluada",
+        "reason": "No se publicó un clasificador validado para esta categoría."
+      },
+      {
+        "id": "A08:2025",
+        "name": "Fallas en la integridad del software o de los datos (Software or Data Integrity Failures)",
+        "description": "Código e infraestructura que no protegen contra violaciones de integridad, como deserialización no segura.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": [
+          "CWE-345",
+          "CWE-353",
+          "CWE-426",
+          "CWE-427",
+          "CWE-494",
+          "CWE-502",
+          "CWE-506",
+          "CWE-509",
+          "CWE-565",
+          "CWE-784",
+          "CWE-829",
+          "CWE-830",
+          "CWE-915",
+          "CWE-926"
+        ],
+        "reference": "https://cwe.mitre.org/data/definitions/1443.html",
+        "evaluation_status": "no_evaluada",
+        "reason": "La categoría carece de positivos en la prueba reservada."
+      },
+      {
+        "id": "A09:2025",
+        "name": "Fallas en el registro, alerta y monitoreo de seguridad (Security Logging and Alerting Failures)",
+        "description": "Registro insuficiente de eventos de seguridad y transacciones críticas que impiden detectar intrusiones.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": [
+          "CWE-117",
+          "CWE-221",
+          "CWE-223",
+          "CWE-532",
+          "CWE-778"
+        ],
+        "reference": "https://cwe.mitre.org/data/definitions/1444.html",
+        "evaluation_status": "no_evaluada",
+        "reason": "La categoría carece de positivos en la prueba reservada."
+      },
+      {
+        "id": "A10:2025",
+        "name": "Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)",
+        "description": "Captura inadecuada de excepciones, omisión de errores o divulgación de stack traces internos al cliente.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": [
+          "CWE-209",
+          "CWE-215",
+          "CWE-234",
+          "CWE-235",
+          "CWE-248",
+          "CWE-252",
+          "CWE-274",
+          "CWE-280",
+          "CWE-369",
+          "CWE-390",
+          "CWE-394",
+          "CWE-396",
+          "CWE-397",
+          "CWE-460",
+          "CWE-476",
+          "CWE-478",
+          "CWE-484",
+          "CWE-550",
+          "CWE-636",
+          "CWE-703",
+          "CWE-754",
+          "CWE-755",
+          "CWE-756"
+        ],
+        "reference": "https://cwe.mitre.org/data/definitions/1445.html",
+        "evaluation_status": "no_evaluada",
+        "reason": "La categoría carece de positivos en la prueba reservada."
+      },
+      {
+        "id": "API4:2023",
+        "name": "Consumo ilimitado de recursos (Unrestricted Resource Consumption)",
+        "description": "Falta de límites en el tamaño de solicitudes, paginación o tasa de llamadas (Rate Limiting).",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": [
+          "CWE-770"
+        ],
+        "reference": "https://devguide.owasp.org/en/07-training-education/07-api-top-ten/",
+        "evaluation_status": "no_evaluada",
+        "reason": "No se publicó un clasificador validado para esta categoría."
+      },
+      {
+        "id": "API5:2023",
+        "name": "Autorización incorrecta a nivel de función (Broken Function Level Authorization - BFLA)",
+        "description": "Endpoints administrativos o privilegiados accesibles por usuarios con roles regulares debido a falta de verificación de rol/función.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": [
+          "CWE-862"
+        ],
+        "reference": "https://devguide.owasp.org/en/07-training-education/07-api-top-ten/",
+        "evaluation_status": "no_evaluada",
+        "reason": "No se publicó un clasificador validado para esta categoría."
+      },
+      {
+        "id": "API6:2023",
+        "name": "Acceso ilimitado a flujos de negocio sensibles (Unrestricted Access to Sensitive Business Flows)",
+        "description": "Automatización abusiva de flujos legítimos (ej. compra de boletos, creación de cuentas masivas).",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": [
+          "CWE-799"
+        ],
+        "reference": "https://devguide.owasp.org/en/07-training-education/07-api-top-ten/",
+        "evaluation_status": "no_evaluada",
+        "reason": "No se publicó un clasificador validado para esta categoría."
+      },
+      {
+        "id": "API8:2023",
+        "name": "Configuración de seguridad incorrecta (Security Misconfiguration)",
+        "description": "APIs mal configuradas con mensajes de error detallados, CORS excesivamente permisivos o interfaces de depuración habilitadas.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": [
+          "CWE-209",
+          "CWE-489",
+          "CWE-942"
+        ],
+        "reference": "https://devguide.owasp.org/en/07-training-education/07-api-top-ten/",
+        "evaluation_status": "no_evaluada",
+        "reason": "La categoría carece de positivos en la prueba reservada."
+      },
+      {
+        "id": "API9:2023",
+        "name": "Gestión inadecuada del inventario de API (Improper Inventory Management)",
+        "description": "Presencia de versiones obsoletas o endpoints no documentados (APIs zombi/sombra) que no aplican parches de seguridad.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": [],
+        "reference": "https://devguide.owasp.org/en/07-training-education/07-api-top-ten/",
+        "evaluation_status": "no_evaluada",
+        "reason": "No se publicó un clasificador validado para esta categoría."
+      },
+      {
+        "id": "API10:2023",
+        "name": "Consumo inseguro de API (Unsafe Consumption of APIs)",
+        "description": "Confiar ciegamente en datos provenientes de APIs de terceros o microservicios adyacentes sin validación.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": [],
+        "reference": "https://devguide.owasp.org/en/07-training-education/07-api-top-ten/",
+        "evaluation_status": "no_evaluada",
+        "reason": "No se publicó un clasificador validado para esta categoría."
+      }
+    ],
+    "status": "error",
+    "exit_code": 2,
+    "security_decision": "assessment_failed",
+    "blocking_reasons": [
+      "analysis_error",
+      "uncategorized_finding"
+    ]
+  },
+  "summary": {
+    "microservices_identified": 4,
+    "microservices_analyzed": 4,
+    "files_modified": 1,
+    "files_analyzed": 11,
+    "files_analyzed_directly": 0,
+    "files_analyzed_by_context": 11,
+    "files_excluded": 1,
+    "files_unsupported": 0,
+    "files_deleted": 0,
+    "findings_total": 25,
+    "findings_blocking": 2,
+    "findings_nonblocking": 23,
+    "findings_pending_review": 23,
+    "findings_resolved": 0,
+    "analysis_errors": 1
+  }
+}

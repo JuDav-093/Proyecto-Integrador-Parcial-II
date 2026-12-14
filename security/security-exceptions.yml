@@ -1,0 +1,37 @@
+version: 1
+exceptions:
+  - finding_id: '5066d7b5c26156717ff3bf03'
+    fingerprint: 'd02e0d5f8ca083b686a48cb3adb18e2f1665a14c0fba64d256878323402b4860'
+    service: stego-ms
+    file: stego-ms/scripts/lib/lsbEmbedder.js
+    categories: ['A05:2025']
+    cwe: CWE-89
+    evidence_paths:
+      - stego-ms/scripts/lib/lsbEmbedder.js
+      - stego-ms/package.json
+      - stego-ms/package-lock.json
+    evidence_sha256: 'd859a58ac52c02dd9d31aeb84d481121b192a6d2526d18a188850d4dd4365eeb'
+    kind: false_positive
+    status: pending
+    reason: 'makePayload genera bytes de muestra con Buffer y crypto, sin operaciones SQL.'
+    review_evidence: 'docs/revision-vulnminer.md, hallazgo 5066d7b5c26156717ff3bf03 y stego-ms/tests/unit/samples.test.js.'
+    approval: null
+
+  - finding_id: '7f032b7289fd65b276e61de0'
+    fingerprint: '0073ac3c5a2da406c89577e18e435206fb3ead0bf3267aeb8c0368d5772a0709'
+    service: stego-ms
+    file: stego-ms/src/repositories/analysisRepository.js
+    categories: ['A05:2025']
+    cwe: CWE-89
+    evidence_paths:
+      - stego-ms/src/repositories/analysisRepository.js
+      - stego-ms/src/database/pool.js
+      - stego-ms/src/database/databaseConfig.js
+      - stego-ms/package.json
+      - stego-ms/package-lock.json
+    evidence_sha256: '48ab7e8ec82a940d7881f67eda57a15cd9ce30a27f6cd0d7d3731e348c76fe76'
+    kind: false_positive
+    status: pending
+    reason: 'findById valida el UUID y lo entrega como parámetro de PostgreSQL. La lista de columnas es una constante.'
+    review_evidence: 'docs/revision-vulnminer.md, hallazgo 7f032b7289fd65b276e61de0 y stego-ms/tests/unit/analysisRepository.test.js.'
+    approval: null

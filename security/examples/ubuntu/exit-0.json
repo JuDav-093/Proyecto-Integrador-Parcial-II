@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "vulnminer_version": "2.1.0",
+    "model_version": "2.0.1",
+    "model_artifact_sha256": {
+      "binary_classifier.joblib": "957e2c1d289ef641fe351d944fa21dcb556dc88a3d84a0de239ba7bbf3d604ff",
+      "multilabel_classifier.joblib": "9aa9d9390d9bca16b40813ec2c9f26abe486bcc17cd9dfa496ab7b13fe729850"
+    },
+    "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+    "head_sha": "f5133acdc0660cb9e94eb3ddd5ca80082fe0e78f",
+    "base_sha": "60d923efa482eabc0af28b9b7f8bde5a4667082d",
+    "merge_base_sha": "60d923efa482eabc0af28b9b7f8bde5a4667082d",
+    "project": "",
+    "mode": "incremental",
+    "standards": [
+      "owasp2025",
+      "api2023"
+    ],
+    "policy": {
+      "version": 1,
+      "sha256": "fcf96a659b422709f083ca45c72fdd6234bc01794755591a1dc3d5f00de6b538",
+      "pending_review": "by_severity",
+      "uncategorized": "block",
+      "analysis_errors": "error",
+      "unsupported_files": "warn",
+      "incomplete_analysis": "error",
+      "blocking_severities": [
+        "critical",
+        "high"
+      ],
+      "preexisting_blocking_severities": []
+    },
+    "started_at_utc": "2026-12-08T13:29:44.265869+00:00",
+    "repository": "espe/demo-ci",
+    "pr_number": 1,
+    "source_branch": null,
+    "target_branch": null,
+    "actor": null,
+    "run_id": null,
+    "duration_seconds": 1.0788
+  },
+  "scope": {
+    "reason": "no_relevant_changes",
+    "identified_components": [
+      {
+        "name": "root-service",
+        "path": ".",
+        "languages": [],
+        "framework": "No identificado",
+        "total_files": 0,
+        "role": "servicio"
+      }
+    ],
+    "analyzed_component_paths": []
+  },
+  "files": {
+    "changes": [
+      {
+        "path": "README.md",
+        "status": "modified",
+        "kind": "other",
+        "previous_path": null,
+        "previous_kind": null
+      }
+    ],
+    "analyzed_directly": [],
+    "analyzed_by_context": [],
+    "excluded": [],
+    "unsupported": [
+      {
+        "path": "README.md",
+        "reason": "unsupported_format"
+      }
+    ],
+    "deleted": []
+  },
+  "findings": [],
+  "comparison": {
+    "status": "complete",
+    "resolved_findings": [],
+    "unmatched_base_findings": [],
+    "analyzed_paths": [],
+    "excluded": [],
+    "unsupported": [
+      {
+        "path": "README.md",
+        "reason": "unsupported_format"
+      }
+    ],
+    "analysis_errors": [],
+    "incomplete_paths": []
+  },
+  "result": {
+    "errors": [],
+    "warnings": [
+      {
+        "stage": "head",
+        "code": "unsupported_file",
+        "reason": "unsupported_format",
+        "path": "README.md"
+      },
+      {
+        "stage": "baseline",
+        "code": "unsupported_file",
+        "reason": "unsupported_format",
+        "path": "README.md"
+      }
+    ],
+    "limitations": [
+      "La decisión corresponde al control VULNMINER. El modelo puede producir falsos positivos y negativos.",
+      "La ampliación contextual opera por microservicio o proyecto. Carece de un grafo entre archivos.",
+      "La comparación contrapone predicciones. El estado resuelto indica que la predicción ya no aparece.",
+      "La evidencia de CI describe señales estáticas y omite fragmentos de código."
+    ],
+    "unevaluated_categories": [
+      {
+        "id": "A02:2025",
+        "name": "Configuración de seguridad incorrecta (Security Misconfiguration)",
+        "description": "Configuraciones inseguras por defecto, puertos abiertos innecesariamente, encabezados HTTP ausentes, modo depuración activado o políticas CORS permisivas.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": [
+          "CWE-5",
+          "CWE-11",
+          "CWE-13",
+          "CWE-15",
+          "CWE-260",
+          "CWE-315",
+          "CWE-489",
+          "CWE-526",
+          "CWE-547",
+          "CWE-611",
+          "CWE-614",
+          "CWE-776",
+          "CWE-942",
+          "CWE-1004",
+          "CWE-1174"
+        ],
+        "reference": "https://cwe.mitre.org/data/definitions/1437.html",
+        "evaluation_status": "no_evaluada",
+        "reason": "La categoría carece de positivos en la prueba reservada."
+      },
+      {
+        "id": "A03:2025",
+        "name": "Fallas en la cadena de suministro de software (Software Supply Chain Failures)",
+        "description": "Uso de dependencias con vulnerabilidades conocidas o componentes desactualizados sin firma de integridad.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": [
+          "CWE-447",
+          "CWE-477",
+          "CWE-1104",
+          "CWE-1329",
+          "CWE-1395"
+        ],
+        "reference": "https://cwe.mitre.org/data/definitions/1438.html",
+        "evaluation_status": "no_evaluada",
+        "reason": "No se publicó un clasificador validado para esta categoría."
+      },
+      {
+        "id": "A08:2025",
+        "name": "Fallas en la integridad del software o de los datos (Software or Data Integrity Failures)",
+        "description": "Código e infraestructura que no protegen contra violaciones de integridad, como deserialización no segura.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": [
+          "CWE-345",
+          "CWE-353",
+          "CWE-426",
+          "CWE-427",
+          "CWE-494",
+          "CWE-502",
+          "CWE-506",
+          "CWE-509",
+          "CWE-565",
+          "CWE-784",
+          "CWE-829",
+          "CWE-830",
+          "CWE-915",
+          "CWE-926"
+        ],
+        "reference": "https://cwe.mitre.org/data/definitions/1443.html",
+        "evaluation_status": "no_evaluada",
+        "reason": "La categoría carece de positivos en la prueba reservada."
+      },
+      {
+        "id": "A09:2025",
+        "name": "Fallas en el registro, alerta y monitoreo de seguridad (Security Logging and Alerting Failures)",
+        "description": "Registro insuficiente de eventos de seguridad y transacciones críticas que impiden detectar intrusiones.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": [
+          "CWE-117",
+          "CWE-221",
+          "CWE-223",
+          "CWE-532",
+          "CWE-778"
+        ],
+        "reference": "https://cwe.mitre.org/data/definitions/1444.html",
+        "evaluation_status": "no_evaluada",
+        "reason": "La categoría carece de positivos en la prueba reservada."
+      },
+      {
+        "id": "A10:2025",
+        "name": "Manejo inadecuado de condiciones excepcionales (Mishandling of Exceptional Conditions)",
+        "description": "Captura inadecuada de excepciones, omisión de errores o divulgación de stack traces internos al cliente.",
+        "standard": "OWASP Top 10:2025",
+        "primary_cwes": [
+          "CWE-209",
+          "CWE-215",
+          "CWE-234",
+          "CWE-235",
+          "CWE-248",
+          "CWE-252",
+          "CWE-274",
+          "CWE-280",
+          "CWE-369",
+          "CWE-390",
+          "CWE-394",
+          "CWE-396",
+          "CWE-397",
+          "CWE-460",
+          "CWE-476",
+          "CWE-478",
+          "CWE-484",
+          "CWE-550",
+          "CWE-636",
+          "CWE-703",
+          "CWE-754",
+          "CWE-755",
+          "CWE-756"
+        ],
+        "reference": "https://cwe.mitre.org/data/definitions/1445.html",
+        "evaluation_status": "no_evaluada",
+        "reason": "La categoría carece de positivos en la prueba reservada."
+      },
+      {
+        "id": "API4:2023",
+        "name": "Consumo ilimitado de recursos (Unrestricted Resource Consumption)",
+        "description": "Falta de límites en el tamaño de solicitudes, paginación o tasa de llamadas (Rate Limiting).",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": [
+          "CWE-770"
+        ],
+        "reference": "https://devguide.owasp.org/en/07-training-education/07-api-top-ten/",
+        "evaluation_status": "no_evaluada",
+        "reason": "No se publicó un clasificador validado para esta categoría."
+      },
+      {
+        "id": "API5:2023",
+        "name": "Autorización incorrecta a nivel de función (Broken Function Level Authorization - BFLA)",
+        "description": "Endpoints administrativos o privilegiados accesibles por usuarios con roles regulares debido a falta de verificación de rol/función.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": [
+          "CWE-862"
+        ],
+        "reference": "https://devguide.owasp.org/en/07-training-education/07-api-top-ten/",
+        "evaluation_status": "no_evaluada",
+        "reason": "No se publicó un clasificador validado para esta categoría."
+      },
+      {
+        "id": "API6:2023",
+        "name": "Acceso ilimitado a flujos de negocio sensibles (Unrestricted Access to Sensitive Business Flows)",
+        "description": "Automatización abusiva de flujos legítimos (ej. compra de boletos, creación de cuentas masivas).",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": [
+          "CWE-799"
+        ],
+        "reference": "https://devguide.owasp.org/en/07-training-education/07-api-top-ten/",
+        "evaluation_status": "no_evaluada",
+        "reason": "No se publicó un clasificador validado para esta categoría."
+      },
+      {
+        "id": "API8:2023",
+        "name": "Configuración de seguridad incorrecta (Security Misconfiguration)",
+        "description": "APIs mal configuradas con mensajes de error detallados, CORS excesivamente permisivos o interfaces de depuración habilitadas.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": [
+          "CWE-209",
+          "CWE-489",
+          "CWE-942"
+        ],
+        "reference": "https://devguide.owasp.org/en/07-training-education/07-api-top-ten/",
+        "evaluation_status": "no_evaluada",
+        "reason": "La categoría carece de positivos en la prueba reservada."
+      },
+      {
+        "id": "API9:2023",
+        "name": "Gestión inadecuada del inventario de API (Improper Inventory Management)",
+        "description": "Presencia de versiones obsoletas o endpoints no documentados (APIs zombi/sombra) que no aplican parches de seguridad.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": [],
+        "reference": "https://devguide.owasp.org/en/07-training-education/07-api-top-ten/",
+        "evaluation_status": "no_evaluada",
+        "reason": "No se publicó un clasificador validado para esta categoría."
+      },
+      {
+        "id": "API10:2023",
+        "name": "Consumo inseguro de API (Unsafe Consumption of APIs)",
+        "description": "Confiar ciegamente en datos provenientes de APIs de terceros o microservicios adyacentes sin validación.",
+        "standard": "OWASP API Security Top 10:2023",
+        "primary_cwes": [],
+        "reference": "https://devguide.owasp.org/en/07-training-education/07-api-top-ten/",
+        "evaluation_status": "no_evaluada",
+        "reason": "No se publicó un clasificador validado para esta categoría."
+      }
+    ],
+    "status": "passed",
+    "exit_code": 0,
+    "security_decision": "policy_satisfied",
+    "blocking_reasons": []
+  },
+  "summary": {
+    "microservices_identified": 1,
+    "microservices_analyzed": 0,
+    "files_modified": 1,
+    "files_analyzed": 0,
+    "files_analyzed_directly": 0,
+    "files_analyzed_by_context": 0,
+    "files_excluded": 0,
+    "files_unsupported": 1,
+    "files_deleted": 0,
+    "findings_total": 0,
+    "findings_blocking": 0,
+    "findings_nonblocking": 0,
+    "findings_pending_review": 0,
+    "findings_resolved": 0,
+    "analysis_errors": 0
+  }
+}
