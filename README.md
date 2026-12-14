@@ -329,3 +329,7 @@ npm run dev
 - **Matriz de Riesgos y Controles**: [stego-ms/docs/matriz-riesgos-stego.md](file:///stego-ms/docs/matriz-riesgos-stego.md)
 - **Fundamentos del Detector LSB y Calibración**: [stego-ms/docs/teoria-esteganografia.md](file:///stego-ms/docs/teoria-esteganografia.md)
 - **Generación de muestras de prueba** [Guía de reproducción](stego-ms/samples/README.md).
+
+- ## Validación del pipeline DevSecOps
+
+Verificación inicial de la ejecución automatizada de los controles de integración continua.
