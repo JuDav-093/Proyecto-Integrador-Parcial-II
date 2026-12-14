@@ -1,0 +1,226 @@
+# Proyecto Integrador DSS. Compose conserva los vol?menes del primer parcial.
+x-audit-image: &audit-image
+  image: ${COMPOSE_PROJECT_NAME:-proyecto_1p_ss}-audit:local
+  build: ./audit-ms
+  security_opt: [no-new-privileges:true]
+x-postgres-image: &postgres-image postgres:16.16-alpine
+
+services:
+  auth-db:
+    image: *postgres-image
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${AUTH_DB_DATABASE:-user_db}
+      POSTGRES_USER: ${AUTH_DB_USERNAME:-user_app}
+      POSTGRES_PASSWORD: ${AUTH_DB_PASSWORD:?AUTH_DB_PASSWORD requerido}
+    volumes:
+      - auth_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    security_opt: [no-new-privileges:true]
+    networks: [auth_data]
+
+  auth-ms:
+    build: ./ms-users-nestjs
+    restart: unless-stopped
+    depends_on:
+      auth-db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      CORS_ORIGINS: http://localhost:${GATEWAY_PORT:-8080},http://localhost:4000,http://stego-ms:4000
+      DB_HOST: auth-db
+      DB_PORT: 5432
+      DB_USERNAME: ${AUTH_DB_USERNAME:-user_app}
+      DB_PASSWORD: ${AUTH_DB_PASSWORD:?AUTH_DB_PASSWORD requerido}
+      DB_DATABASE: ${AUTH_DB_DATABASE:-user_db}
+      DB_SSL: "false"
+      JWT_PRIVATE_KEY_PATH: /run/keys/jwt_private.pem
+      JWT_PUBLIC_KEY_PATH: /run/keys/jwt_public.pem
+      JWT_EXPIRES_IN_SECONDS: 900
+      JWT_ISSUER: ${JWT_ISSUER:-auth-ms}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-stego-ms}
+      AUTH_SERVICE_CREDENTIAL: ${AUTH_SERVICE_CREDENTIAL:?AUTH_SERVICE_CREDENTIAL requerida}
+      AUDIT_AUTH_CHECK_CREDENTIAL: ${AUDIT_AUTH_CHECK_CREDENTIAL:?AUDIT_AUTH_CHECK_CREDENTIAL requerida}
+      AUDIT_EVENTS_URL: http://audit-service:8000/internal/audit/events
+      AUDIT_EMIT_CREDENTIAL: ${AUDIT_AUTH_CREDENTIAL:?AUDIT_AUTH_CREDENTIAL requerida}
+    volumes:
+      - type: bind
+        source: ${JWT_PRIVATE_KEY_FILE:-./.local-keys/jwt_private.pem}
+        target: /run/keys/jwt_private.pem
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${JWT_PUBLIC_KEY_FILE:-./.local-keys/jwt_public.pem}
+        target: /run/keys/jwt_public.pem
+        read_only: true
+        bind: {create_host_path: false}
+    security_opt: [no-new-privileges:true]
+    networks: [proyecto_network, auth_data]
+
+  stego-db:
+    image: *postgres-image
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${STEGO_DB_NAME:-stego_db}
+      POSTGRES_USER: ${STEGO_DB_USER:-stego_app}
+      POSTGRES_PASSWORD: ${STEGO_DB_PASSWORD:?STEGO_DB_PASSWORD requerido}
+    volumes:
+      - stego_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    security_opt: [no-new-privileges:true]
+    networks: [stego_data]
+
+  stego-ms:
+    build: ./stego-ms
+    restart: unless-stopped
+    depends_on:
+      stego-db:
+        condition: service_healthy
+      auth-ms:
+        condition: service_healthy
+    command: ["sh", "-c", "node src/database/migrate.js && exec node src/server.js"]
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      STORAGE_TEMP_PATH: /app/storage/temporary
+      STORAGE_QUARANTINE_PATH: /app/storage/quarantine
+      MAX_FILE_SIZE_BYTES: 5242880
+      MAX_IMAGE_WIDTH: 4096
+      MAX_IMAGE_HEIGHT: 4096
+      ALLOWED_MIME_TYPES: image/png,image/bmp
+      AUTH_BASE_URL: http://auth-ms:3001/api/v1/auth
+      AUTH_PUBLIC_KEY_PATH: /run/keys/jwt_public.pem
+      AUTH_SERVICE_CREDENTIAL: ${AUTH_SERVICE_CREDENTIAL:?AUTH_SERVICE_CREDENTIAL requerida}
+      AUTH_TIMEOUT: 5000
+      JWT_ISSUER: ${JWT_ISSUER:-auth-ms}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-stego-ms}
+      JWT_ALGORITHM: RS256
+      AUDIT_EVENTS_URL: http://audit-service:8000/internal/audit/events
+      AUDIT_EMIT_CREDENTIAL: ${AUDIT_STEGO_CREDENTIAL:?AUDIT_STEGO_CREDENTIAL requerida}
+      STEGO_SUSPICIOUS_THRESHOLD: 0.75
+      STEGO_CLEAN_THRESHOLD: 0.40
+      STEGO_DB_HOST: stego-db
+      STEGO_DB_PORT: 5432
+      STEGO_DB_USER: ${STEGO_DB_USER:-stego_app}
+      STEGO_DB_PASSWORD: ${STEGO_DB_PASSWORD:?STEGO_DB_PASSWORD requerido}
+      STEGO_DB_NAME: ${STEGO_DB_NAME:-stego_db}
+      STEGO_DB_SSL: "false"
+    volumes:
+      - stego_temp:/app/storage/temporary
+      - stego_quarantine:/app/storage/quarantine
+      - type: bind
+        source: ${JWT_PUBLIC_KEY_FILE:-./.local-keys/jwt_public.pem}
+        target: /run/keys/jwt_public.pem
+        read_only: true
+        bind: {create_host_path: false}
+    security_opt: [no-new-privileges:true]
+    networks: [proyecto_network, stego_data]
+
+  audit-db:
+    image: *postgres-image
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: audit_db
+      POSTGRES_USER: audit_bootstrap
+      POSTGRES_PASSWORD: ${AUDIT_DB_OWNER_PASSWORD:?AUDIT_DB_OWNER_PASSWORD requerida}
+      AUDIT_DB_MIGRATION_PASSWORD: ${AUDIT_DB_MIGRATION_PASSWORD:?AUDIT_DB_MIGRATION_PASSWORD requerida}
+      AUDIT_DB_APP_PASSWORD: ${AUDIT_DB_APP_PASSWORD:?AUDIT_DB_APP_PASSWORD requerida}
+    volumes:
+      - audit_postgres_data:/var/lib/postgresql/data
+      - ./audit-ms/db/01-runtime.sh:/docker-entrypoint-initdb.d/01-runtime.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "audit_bootstrap", "-d", "audit_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    security_opt: [no-new-privileges:true]
+    networks: [audit_data]
+
+  audit-migrate:
+    <<: *audit-image
+    depends_on:
+      audit-db:
+        condition: service_healthy
+    environment:
+      AUDIT_DB_HOST: audit-db
+      AUDIT_DB_MIGRATION_USER: audit_migrator
+      AUDIT_DB_MIGRATION_PASSWORD: ${AUDIT_DB_MIGRATION_PASSWORD:?AUDIT_DB_MIGRATION_PASSWORD requerida}
+    command: ["alembic", "upgrade", "head"]
+    networks: [audit_data]
+
+  audit-service:
+    <<: *audit-image
+    restart: unless-stopped
+    depends_on:
+      audit-migrate:
+        condition: service_completed_successfully
+    environment:
+      AUDIT_DB_HOST: audit-db
+      AUDIT_DB_APP_PASSWORD: ${AUDIT_DB_APP_PASSWORD:?AUDIT_DB_APP_PASSWORD requerida}
+      JWT_ISSUER: ${JWT_ISSUER:-auth-ms}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-stego-ms}
+      JWT_PUBLIC_KEY_PATH: /run/keys/jwt_public.pem
+      AUDIT_AUTH_CHECK_URL: http://auth-ms:3001/api/v1/auth/internal/authorization/check
+      AUDIT_AUTH_CHECK_CREDENTIAL: ${AUDIT_AUTH_CHECK_CREDENTIAL:?AUDIT_AUTH_CHECK_CREDENTIAL requerida}
+      AUDIT_AUTH_CREDENTIAL: ${AUDIT_AUTH_CREDENTIAL:?AUDIT_AUTH_CREDENTIAL requerida}
+      AUDIT_STEGO_CREDENTIAL: ${AUDIT_STEGO_CREDENTIAL:?AUDIT_STEGO_CREDENTIAL requerida}
+    volumes:
+      - type: bind
+        source: ${JWT_PUBLIC_KEY_FILE:-./.local-keys/jwt_public.pem}
+        target: /run/keys/jwt_public.pem
+        read_only: true
+        bind: {create_host_path: false}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+    networks: [proyecto_network, audit_data]
+
+  api-gateway:
+    image: nginx:1.30.8-alpine
+    restart: unless-stopped
+    depends_on:
+      auth-ms:
+        condition: service_started
+      stego-ms:
+        condition: service_started
+      audit-service:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8080}:8080"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+    security_opt: [no-new-privileges:true]
+    networks: [proyecto_network]
+
+volumes:
+  auth_postgres_data:
+  stego_postgres_data:
+  stego_temp:
+  stego_quarantine:
+  audit_postgres_data:
+
+networks:
+  proyecto_network:
+    driver: bridge
+  auth_data:
+    internal: true
+  stego_data:
+    internal: true
+  audit_data:
+    internal: true

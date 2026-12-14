@@ -1,0 +1,8 @@
+# Optional loopback access to the HTTP applications for local development.
+services:
+  auth-ms:
+    ports: ["127.0.0.1:3001:3001"]
+  stego-ms:
+    ports: ["127.0.0.1:4000:4000"]
+  audit-service:
+    ports: ["127.0.0.1:8000:8000"]

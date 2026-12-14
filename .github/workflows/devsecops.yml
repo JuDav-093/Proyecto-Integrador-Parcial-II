@@ -1,0 +1,238 @@
+name: DSS DevSecOps
+
+on:
+  pull_request:
+    branches: [dev, test, main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dss-devsecops-${{ github.workflow_ref }}-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  DSS_CI_TRUSTED_SHA: ${{ vars.DSS_CI_TRUSTED_SHA }}
+  DSS_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+  EVIDENCE_RETENTION_DAYS: 14
+  DSS_PYTHON_VERSION: '3.13.13'
+  DSS_NODE_VERSION: '24.15.0'
+  VULNMINER_PYTHON_VERSION: '3.12.12'
+
+jobs:
+  branches:
+    name: Validación de ramas DSS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      verified: ${{ steps.validate.outputs.verified }}
+      profile: ${{ steps.validate.outputs.profile }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - name: Comprobar configuración del snapshot
+        run: |
+          mkdir -p "$RUNNER_TEMP/dss-branches-evidence"
+          printf '%s\n' '{"result":"unavailable","reason":"Falló la inicialización del validador de confianza"}' \
+            > "$RUNNER_TEMP/dss-branches-evidence/branch-validation.json"
+          [[ "$DSS_CI_TRUSTED_SHA" =~ ^[0-9a-f]{40}$ ]] || {
+            echo 'Configura DSS_CI_TRUSTED_SHA con el SHA completo del snapshot revisado.' >&2
+            exit 1
+          }
+          [[ "$DSS_CI_TRUSTED_SHA" != "$DSS_PR_HEAD_SHA" && "$DSS_CI_TRUSTED_SHA" != "$GITHUB_SHA" ]]
+      - name: Obtener controles de confianza
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.DSS_CI_TRUSTED_SHA }}
+          path: trusted
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: ${{ env.DSS_PYTHON_VERSION }}
+      - name: Probar el validador y el Gate de confianza
+        env:
+          PYTHONPATH: trusted/.github/devsecops
+        run: python -B -m unittest discover -s trusted/.github/devsecops/tests -v
+      - name: Validar el evento del PR
+        id: validate
+        run: python -E -s -B trusted/.github/devsecops/ci.py branches
+      - name: Guardar validación de ramas
+        id: upload
+        if: ${{ always() }}
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: dss-branches-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dss-branches-evidence/
+          if-no-files-found: error
+          retention-days: ${{ env.EVIDENCE_RETENTION_DAYS }}
+
+  security:
+    name: VULNMINER DSS
+    needs: branches
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      verified: ${{ steps.scan.outputs.verified }}
+      status: ${{ steps.scan.outputs.status }}
+      version: ${{ steps.scan.outputs.version }}
+      analyzed_shas: ${{ steps.scan.outputs.analyzed_shas }}
+      blocking: ${{ steps.scan.outputs.blocking }}
+      integration_sha: ${{ steps.scan.outputs.integration_sha }}
+      profile: ${{ steps.scan.outputs.profile }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - name: Inicializar evidencia de seguridad
+        run: |
+          mkdir -p "$RUNNER_TEMP/dss-security-evidence"
+          printf '%s\n' '{"status":"execution-error","reason":"Falló la preparación del análisis"}' \
+            > "$RUNNER_TEMP/dss-security-evidence/security-execution.json"
+      - name: Obtener controles e insumos de confianza
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.DSS_CI_TRUSTED_SHA }}
+          path: trusted
+          persist-credentials: false
+      - name: Obtener el merge de GitHub con historial completo
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: ${{ env.VULNMINER_PYTHON_VERSION }}
+      - name: Instalar y ejecutar VULNMINER
+        id: scan
+        run: python -E -s -B trusted/.github/devsecops/ci.py security
+      - name: Guardar evidencia del análisis
+        id: upload
+        if: ${{ always() }}
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: dss-security-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dss-security-evidence/
+          if-no-files-found: error
+          retention-days: ${{ env.EVIDENCE_RETENTION_DAYS }}
+
+  tests:
+    name: Compilación y pruebas DSS
+    needs: branches
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      verified: ${{ steps.execute.outputs.verified }}
+      status: ${{ steps.execute.outputs.status }}
+      passed: ${{ steps.execute.outputs.passed }}
+      integration_sha: ${{ steps.execute.outputs.integration_sha }}
+      profile: ${{ steps.execute.outputs.profile }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - name: Inicializar evidencia de pruebas
+        run: |
+          mkdir -p "$RUNNER_TEMP/dss-tests-evidence"
+          printf '%s\n' '{"status":"infrastructure-error","reason":"Falló la preparación de las pruebas"}' \
+            > "$RUNNER_TEMP/dss-tests-evidence/test-execution.json"
+      - name: Obtener controles de confianza
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.DSS_CI_TRUSTED_SHA }}
+          path: trusted
+          persist-credentials: false
+      - name: Obtener el merge de GitHub con historial completo
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: ${{ env.DSS_PYTHON_VERSION }}
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: ${{ env.DSS_NODE_VERSION }}
+          package-manager-cache: false
+      - name: Instalar Docker Compose v5.8.1 verificado
+        run: |
+          plugin="$RUNNER_TEMP/dss-tests-work/home/.docker/cli-plugins/docker-compose"
+          mkdir -p "$(dirname "$plugin")"
+          curl --fail --silent --show-error --location --proto '=https' --max-time 120 \
+            -o "$plugin" https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64
+          printf '%s  %s\n' 'cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359' "$plugin" \
+            | sha256sum --check --strict
+          chmod 0755 "$plugin"
+      - name: Ejecutar perfil DSS y comprobar evidencias
+        id: execute
+        run: python -E -s -B trusted/.github/devsecops/ci.py tests
+      - name: Guardar reportes de pruebas
+        id: upload
+        if: ${{ always() }}
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: dss-tests-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dss-tests-evidence/
+          if-no-files-found: error
+          retention-days: ${{ env.EVIDENCE_RETENTION_DAYS }}
+
+  gate:
+    name: DevSecOps Gate
+    needs: [branches, security, tests]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Comprobar configuración del snapshot
+        run: |
+          mkdir -p "$RUNNER_TEMP/dss-gate-evidence"
+          printf '%s\n' '{"status":"rejected","reason":"Falló la inicialización del Gate de confianza"}' \
+            > "$RUNNER_TEMP/dss-gate-evidence/gate.json"
+          [[ "$DSS_CI_TRUSTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$DSS_CI_TRUSTED_SHA" != "$DSS_PR_HEAD_SHA" && "$DSS_CI_TRUSTED_SHA" != "$GITHUB_SHA" ]]
+      - name: Obtener el Gate de confianza
+        id: trusted
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.DSS_CI_TRUSTED_SHA }}
+          path: trusted
+          persist-credentials: false
+      - id: python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: ${{ env.DSS_PYTHON_VERSION }}
+      - name: Evaluar controles y vigencia del merge
+        id: decision
+        env:
+          CONTROL_RESULTS: ${{ toJSON(needs) }}
+          GATE_READ_TOKEN: ${{ github.token }}
+        run: python -E -s -B trusted/.github/devsecops/ci.py gate
+      - name: Guardar decisión del Gate
+        id: gate_upload
+        if: ${{ always() }}
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: dss-gate-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dss-gate-evidence/
+          if-no-files-found: error
+          retention-days: ${{ env.EVIDENCE_RETENTION_DAYS }}
+      - name: Resumir decisión y carga de la evidencia
+        if: ${{ always() && steps.trusted.outcome == 'success' && steps.python.outcome == 'success' }}
+        env:
+          GATE_UPLOAD_OUTCOME: ${{ steps.gate_upload.outcome }}
+        run: python -E -s -B trusted/.github/devsecops/ci.py summary
+      - name: Informar rechazo si el Gate no pudo inicializarse
+        if: ${{ always() && (steps.trusted.outcome != 'success' || steps.python.outcome != 'success') }}
+        run: |
+          printf '%s\n' '## DevSecOps Gate' '' '**Rechazado** · El Gate de confianza no pudo inicializarse.' \
+            >> "$GITHUB_STEP_SUMMARY"
+          exit 1

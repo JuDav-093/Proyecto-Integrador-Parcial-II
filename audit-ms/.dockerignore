@@ -1,0 +1,13 @@
+*
+!Dockerfile
+!requirements.txt
+!requirements-test.txt
+!pytest.ini
+!tests/
+!tests/**
+!alembic.ini
+!alembic/
+!alembic/**
+!audit_service/
+!audit_service/**
+**/__pycache__/

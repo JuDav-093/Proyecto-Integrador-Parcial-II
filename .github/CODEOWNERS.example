@@ -1,0 +1,34 @@
+# Plantilla. Sustituir OWNER por una cuenta o un equipo con acceso de escritura.
+# Guardar como .github/CODEOWNERS tras aprobar las asignaciones.
+/.github/ OWNER
+/CODEOWNERS OWNER
+/docs/CODEOWNERS OWNER
+/scripts/ OWNER
+/security/ OWNER
+/gateway/ OWNER
+**/docker-compose* OWNER
+**/compose.* OWNER
+**/Dockerfile* OWNER
+**/.dockerignore OWNER
+**/.env.example OWNER
+**/.gitattributes OWNER
+**/.gitignore OWNER
+**/.gitmodules OWNER
+**/.npmrc OWNER
+**/package.json OWNER
+**/package-lock.json OWNER
+**/requirements* OWNER
+**/pytest.ini OWNER
+**/pyproject.toml OWNER
+**/conftest.py OWNER
+**/jest.config* OWNER
+**/vitest.config* OWNER
+**/tsconfig* OWNER
+**/nest-cli.json OWNER
+**/tests/ OWNER
+**/test/ OWNER
+**/__tests__/ OWNER
+**/*.spec.ts OWNER
+**/*.test.js OWNER
+/audit-ms/alembic.ini OWNER
+/audit-ms/alembic/ OWNER

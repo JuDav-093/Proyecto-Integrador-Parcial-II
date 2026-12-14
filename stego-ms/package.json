@@ -1,0 +1,60 @@
+{
+  "name": "stego-ms",
+  "version": "1.0.0",
+  "description": "STEGO Microservice - Persona 1: Recepción segura de imágenes, validación, almacenamiento y autorización RBAC",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:migrate": "node src/database/migrate.js",
+    "samples:generate": "node scripts/generate-samples.js",
+    "samples:analyze": "node scripts/analyze-samples.js",
+    "test": "jest --runInBand --detectOpenHandles",
+    "test:unit": "jest tests/unit",
+    "test:integration": "jest tests/integration",
+    "test:security": "jest tests/security",
+    "test:db": "jest --runInBand --testPathIgnorePatterns=/node_modules/ --testPathPattern=analysisRepository.db.test.js"
+  },
+  "keywords": [
+    "security",
+    "zero-trust",
+    "steganography",
+    "microservices",
+    "express",
+    "jwt",
+    "rbac"
+  ],
+  "author": "Persona 1 - Desarrollo Software Seguro",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "file-type": "^16.5.4",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.23.1",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "\\.db\\.test\\.js$"
+    ],
+    "setupFiles": [
+      "<rootDir>/tests/setup.js"
+    ],
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ],
+    "verbose": true,
+    "testTimeout": 10000
+  }
+}

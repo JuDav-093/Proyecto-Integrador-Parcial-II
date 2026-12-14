@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log
+.env
+.env.*
+.npm-cache
+.git
+.gitignore
+coverage
+docs
+storage/temporary/*
+!storage/temporary/.gitkeep
+storage/quarantine/*
+!storage/quarantine/.gitkeep
+

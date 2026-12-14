@@ -1,0 +1,53 @@
+# Use a dedicated Compose project. PostgreSQL tests insert append-only test events.
+services:
+  auth-tests:
+    profiles: [test]
+    build:
+      context: ./ms-users-nestjs
+      target: test
+    depends_on:
+      auth-db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: test
+      DB_HOST: auth-db
+      DB_USERNAME: ${AUTH_DB_USERNAME:-user_app}
+      DB_PASSWORD: ${AUTH_DB_PASSWORD:?AUTH_DB_PASSWORD requerido}
+      DB_DATABASE: ${AUTH_DB_DATABASE:-user_db}
+      JWT_PRIVATE_KEY_PATH: /run/keys/jwt_private.pem
+      JWT_PUBLIC_KEY_PATH: /run/keys/jwt_public.pem
+    volumes:
+      - ${JWT_PRIVATE_KEY_FILE:-./.local-keys/jwt_private.pem}:/run/keys/jwt_private.pem:ro
+      - ${JWT_PUBLIC_KEY_FILE:-./.local-keys/jwt_public.pem}:/run/keys/jwt_public.pem:ro
+    networks: [auth_data]
+
+  stego-tests:
+    profiles: [test]
+    build:
+      context: ./stego-ms
+      target: test
+    depends_on:
+      stego-db:
+        condition: service_healthy
+    environment:
+      STEGO_DB_HOST: stego-db
+      STEGO_DB_PORT: 5432
+      STEGO_DB_USER: ${STEGO_DB_USER:-stego_app}
+      STEGO_DB_PASSWORD: ${STEGO_DB_PASSWORD:?STEGO_DB_PASSWORD requerido}
+      STEGO_DB_NAME: ${STEGO_DB_NAME:-stego_db}
+    command: ["sh", "-c", "npm run db:migrate && npm run test:db"]
+    networks: [stego_data]
+
+  audit-tests:
+    profiles: [test]
+    build:
+      context: ./audit-ms
+      target: test
+    depends_on:
+      audit-migrate:
+        condition: service_completed_successfully
+    environment:
+      AUDIT_DB_HOST: audit-db
+      AUDIT_DB_APP_PASSWORD: ${AUDIT_DB_APP_PASSWORD:?AUDIT_DB_APP_PASSWORD requerida}
+    networks: [audit_data]
+    security_opt: [no-new-privileges:true]

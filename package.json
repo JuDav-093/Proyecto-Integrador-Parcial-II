@@ -1,0 +1,16 @@
+{
+  "name": "proyecto-integrador-dss",
+  "version": "1.0.0",
+  "description": "Proyecto Integrador Primer Parcial - Desarrollo de Software Seguro (AUTH + STEGO)",
+  "scripts": {
+    "keys:generate": "node scripts/generate-keys.js",
+    "demo": "node scripts/run-demo-servers.js",
+    "test": "npm test --prefix stego-ms",
+    "test:auth": "npm test --prefix ms-users-nestjs",
+    "test:stego": "npm test --prefix stego-ms"
+  },
+  "keywords": ["security", "zero-trust", "steganography", "jwt", "lsb"],
+  "author": "ESPE - DSS 2026",
+  "license": "ISC"
+}
+

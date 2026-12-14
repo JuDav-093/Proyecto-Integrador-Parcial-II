@@ -1,0 +1,82 @@
+name: DSS Telegram
+
+on:
+  workflow_run:
+    workflows: [DSS DevSecOps]
+    types: [completed]
+
+permissions: {}
+
+concurrency:
+  group: dss-telegram-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Validar evidencia para Telegram
+    if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'failure' && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      notice: ${{ steps.evidence.outputs.notice }}
+    steps:
+      - name: Obtener el notificador de la rama por defecto
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13.13'
+      - name: Validar evidencia y preparar el resumen
+        id: evidence
+        env:
+          GITHUB_API_TOKEN: ${{ github.token }}
+          DSS_CI_TRUSTED_SHA: ${{ vars.DSS_CI_TRUSTED_SHA }}
+        run: python -E -s -B .github/devsecops/telegram_workflow.py prepare
+      - name: Guardar decisión de preparación
+        if: ${{ always() && steps.evidence.outcome != 'skipped' }}
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: dss-telegram-preparation-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dss-telegram-preparation.json
+          if-no-files-found: error
+          retention-days: 14
+
+  deliver:
+    name: Enviar aviso por Telegram
+    needs: prepare
+    if: ${{ needs.prepare.result == 'success' && needs.prepare.outputs.notice != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: dss-telegram
+    permissions:
+      contents: read
+    steps:
+      - name: Obtener el remitente de la rama por defecto
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13.13'
+      - name: Entregar el resumen a Telegram Bot API
+        id: send
+        env:
+          DSS_TELEGRAM_NOTICE: ${{ needs.prepare.outputs.notice }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -E -s -B .github/devsecops/telegram_workflow.py deliver
+      - name: Guardar resultado independiente del envío
+        if: ${{ always() && steps.send.outcome != 'skipped' }}
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: dss-telegram-delivery-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/dss-telegram-delivery.json
+          if-no-files-found: error
+          retention-days: 14
