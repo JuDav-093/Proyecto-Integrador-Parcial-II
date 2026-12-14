@@ -1,5 +1,6 @@
 """Read a bounded, provenance-checked result from the upstream DSS run."""
 
+from contextlib import closing
 import hashlib
 from http.client import HTTPSConnection
 from io import BytesIO
@@ -32,7 +33,7 @@ def digest_value(value):
 
 
 def bounded_http(host, path, headers, limit):
-    with HTTPSConnection(host, timeout=10) as connection:
+    with closing(HTTPSConnection(host, timeout=10)) as connection:
         connection.request('GET', path, headers=headers)
         response = connection.getresponse()
         location = response.getheader('Location')

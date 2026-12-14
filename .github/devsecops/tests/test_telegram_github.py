@@ -138,6 +138,17 @@ class SourceTests(unittest.TestCase):
         with patch('telegram_github.MAX_EXPANDED', 16), self.assertRaises(ControlError):
             archive_files(large, hashlib.sha256(large).hexdigest(), {'gate.json'})
 
+    def test_http_transport_closes_connection_with_standard_interface(self):
+        with patch('telegram_github.HTTPSConnection', autospec=True) as https:
+            connection = https.return_value
+            response = connection.getresponse.return_value
+            response.status = 200
+            response.getheader.return_value = None
+            response.read.return_value = b'{}'
+            self.assertEqual(GitHub(REPOSITORY, 'fixture-token').get('actions/workflows/11'), {})
+        https.assert_called_once_with('api.github.com', timeout=10)
+        connection.close.assert_called_once_with()
+
     def test_download_never_sends_authorization_to_storage(self):
         location = 'https://fixture.blob.core.windows.net/archive?signature=fixture'
         with patch('telegram_github.bounded_http', side_effect=[(302, location, b''), (200, None, b'archive')]) as http:
