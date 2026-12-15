@@ -14,7 +14,8 @@ from evidence import EPHEMERAL_HEX, PRIVATE_DATA
 from security_control import VERSION
 
 
-POLICY_SHA256 = 'fcf96a659b422709f083ca45c72fdd6234bc01794755591a1dc3d5f00de6b538'
+# Huella de security-policy-dss.yml, la política que aplica el control DSS.
+POLICY_SHA256 = '5a02eb2eb8df94c7934d58df0059c817cf475c17e2bc77d46d755350aa9684a3'
 MODELS = {'binary_classifier.joblib': '957e2c1d289ef641fe351d944fa21dcb556dc88a3d84a0de239ba7bbf3d604ff',
           'multilabel_classifier.joblib': '9aa9d9390d9bca16b40813ec2c9f26abe486bcc17cd9dfa496ab7b13fe729850'}
 MAX_REPORT = 8 * 1024 * 1024

@@ -123,7 +123,7 @@ def validate_report(report, expected, exit_code):
     from vulnminer.ci.policy import load_policy
 
     manifest = model_manifest(BUNDLE, expected)
-    policy = load_policy(BUNDLE / POLICY)
+    policy = load_policy(BUNDLE / expected.get('policy_file', POLICY))
     require(policy.sha256 == expected['policy_sha256'], 'Huella de política aplicada inválida')
     verify_metadata(report['metadata'], expected, manifest, policy, exit_code)
     verify_files(report, expected, exit_code)
