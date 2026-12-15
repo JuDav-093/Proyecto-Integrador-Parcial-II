@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0",
   "metadata": {
-    "vulnminer_version": "2.1.0",
+    "vulnminer_version": "2.1.1",
     "model_version": "2.0.1",
     "model_artifact_sha256": {
       "binary_classifier.joblib": "957e2c1d289ef641fe351d944fa21dcb556dc88a3d84a0de239ba7bbf3d604ff",
       "multilabel_classifier.joblib": "9aa9d9390d9bca16b40813ec2c9f26abe486bcc17cd9dfa496ab7b13fe729850"
     },
     "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
-    "head_sha": "25961845fe9cf50423fe139176cadd0efc626862",
-    "base_sha": "f5133acdc0660cb9e94eb3ddd5ca80082fe0e78f",
-    "merge_base_sha": "f5133acdc0660cb9e94eb3ddd5ca80082fe0e78f",
-    "project": "",
+    "head_sha": "80f7d0f6413f1ff300ec38bf42f514cdafdb3768",
+    "base_sha": "c024e35e14d7bed60a70869613ab9abdafdf6ecc",
+    "merge_base_sha": "c024e35e14d7bed60a70869613ab9abdafdf6ecc",
+    "project": "fixture",
     "mode": "incremental",
     "standards": [
       "owasp2025",
@@ -31,14 +31,14 @@
       ],
       "preexisting_blocking_severities": []
     },
-    "started_at_utc": "2026-12-08T13:29:46.052817+00:00",
-    "repository": "espe/demo-ci",
-    "pr_number": 1,
+    "started_at_utc": "2026-12-15T05:07:12.824925+00:00",
+    "repository": null,
+    "pr_number": null,
     "source_branch": null,
     "target_branch": null,
     "actor": null,
     "run_id": null,
-    "duration_seconds": 1.108
+    "duration_seconds": 1.2001
   },
   "scope": {
     "reason": "cross_component_or_uncertain_change",
@@ -96,7 +96,7 @@
           "yaml"
         ],
         "framework": "Docker Compose",
-        "total_files": 2,
+        "total_files": 1,
         "role": "orquestación"
       }
     ],
@@ -126,13 +126,6 @@
       },
       {
         "path": "docker-compose.yml",
-        "status": "added",
-        "kind": "configuration",
-        "previous_path": null,
-        "previous_kind": null
-      },
-      {
-        "path": "local_config.yml",
         "status": "added",
         "kind": "configuration",
         "previous_path": null,
@@ -199,7 +192,6 @@
       "api-gateway/package.json",
       "api-gateway/src/gateway.js",
       "docker-compose.yml",
-      "local_config.yml",
       "order-service/app/main.py",
       "order-service/app/security.py",
       "order-service/requirements.txt",
@@ -368,7 +360,7 @@
       "column": 1,
       "language": "javascript",
       "description": "Posible hallazgo. La categoría queda pendiente de revisión.",
-      "evidence": "Unidad de código estático.",
+      "evidence": "Unidad de código estático. Ningún puntaje de categoría alcanzó su umbral.",
       "owasp_web": "None",
       "owasp_api": "None",
       "owasp_web_categories": [],
@@ -962,7 +954,7 @@
       "column": 1,
       "language": "yaml",
       "description": "Posible hallazgo. La categoría queda pendiente de revisión.",
-      "evidence": "Bloque de configuración.",
+      "evidence": "Bloque de configuración. Ningún puntaje de categoría alcanzó su umbral.",
       "owasp_web": "None",
       "owasp_api": "None",
       "owasp_web_categories": [],
@@ -1081,40 +1073,6 @@
       "verification_status": "Pendiente de revisión",
       "code_snippet": "",
       "fingerprint": "565b5f498599aaa29db0290b085de0b4ae803e1888b2f341fcacab40df0c9aa8",
-      "change_relation": "direct",
-      "change_status": "new",
-      "previous_finding_id": null,
-      "blocking": false,
-      "blocking_reasons": []
-    },
-    {
-      "id": "250b50b26635bef9864af774",
-      "service": "root-service",
-      "file": "local_config.yml",
-      "line": 1,
-      "line_end": 1,
-      "column": 1,
-      "language": "yaml",
-      "description": "Posible hallazgo asociado a Inyección (Injection).",
-      "evidence": "Bloque de configuración.",
-      "owasp_web": "A05:2025",
-      "owasp_api": "None",
-      "owasp_web_categories": [
-        "A05:2025"
-      ],
-      "owasp_api_categories": [],
-      "category_scores": {
-        "A05:2025": 0.5711
-      },
-      "cwe": "CWE-NoDefinida",
-      "confidence": 0.5234,
-      "confidence_type": "sigmoid_margin",
-      "severity": "Informativa",
-      "severity_justification": "La exposición y el impacto requieren revisión del contexto de ejecución.",
-      "recommendation": "Separe datos e instrucciones mediante parámetros y API de propósito específico.",
-      "verification_status": "Pendiente de revisión",
-      "code_snippet": "",
-      "fingerprint": "167724b17ec2894d28f64aa407079eea884df467ae5267d9629f5dd97403e601",
       "change_relation": "direct",
       "change_status": "new",
       "previous_finding_id": null,
@@ -1340,17 +1298,17 @@
   "summary": {
     "microservices_identified": 4,
     "microservices_analyzed": 4,
-    "files_modified": 12,
-    "files_analyzed": 12,
-    "files_analyzed_directly": 12,
+    "files_modified": 11,
+    "files_analyzed": 11,
+    "files_analyzed_directly": 11,
     "files_analyzed_by_context": 0,
     "files_excluded": 0,
     "files_unsupported": 0,
     "files_deleted": 0,
-    "findings_total": 26,
+    "findings_total": 25,
     "findings_blocking": 2,
-    "findings_nonblocking": 24,
-    "findings_pending_review": 24,
+    "findings_nonblocking": 23,
+    "findings_pending_review": 23,
     "findings_resolved": 0,
     "analysis_errors": 0
   }

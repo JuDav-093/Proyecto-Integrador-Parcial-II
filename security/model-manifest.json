@@ -174,7 +174,11 @@
       "python": "3.13.13",
       "architecture": "AMD64"
     },
-    "verified_ubuntu": null,
+    "verified_ubuntu": {
+      "python": "3.12.12",
+      "architecture": "x86_64",
+      "distribution": "Ubuntu 24.04.5 LTS"
+    },
     "dependencies": {
       "annotated-doc": "0.0.7",
       "annotated-types": "0.8.0",
