@@ -14,10 +14,10 @@ from control import checkout_sha, git, integrated_commit, output, read_json, req
 from evidence import PRIVATE_DATA, child_environment, regular_text, stage_test_file
 
 
-VERSION = '2.1.0'
+VERSION = '2.1.1'
 MODEL_VERSION = '2.0.1'
 WHEEL = f'vulnminer-{VERSION}-py3-none-any.whl'
-WHEEL_SHA256 = '91f599d083911a4b11f2fe96296a61e5ed05cbcbfc3d1f989c42e9bf260562d9'
+WHEEL_SHA256 = '1ed0628e0f0c813805137f181c54a1f08d93a22a4c73976ccebd1d4aacfe8f35'
 POLICY = 'security-policy.yml'
 LOCK = 'requirements-ci.lock'
 MANIFEST = 'model-manifest.json'
@@ -60,7 +60,7 @@ def verify_bundle(bundle):
     manifest = read_json(bundle / MANIFEST)
     require(supplier[WHEEL] == manifest['software']['sha256'] == WHEEL_SHA256
             and manifest['software']['version'] == VERSION
-            and (bundle / WHEEL).stat().st_size == manifest['software']['bytes'] == 139220,
+            and (bundle / WHEEL).stat().st_size == manifest['software']['bytes'] == 141969,
             'La distribución difiere de la versión original autorizada')
     require(supplier[POLICY] == manifest['policy']['sha256']
             and supplier[LOCK] == manifest['runtime']['lock_sha256'], 'El lock o la política difieren del manifiesto')

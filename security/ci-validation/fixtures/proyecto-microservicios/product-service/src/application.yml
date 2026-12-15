@@ -1,0 +1,15 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: product-service
+
+security:
+  cors:
+    allowed-origins: '*'
+    allow-credentials: true
+
+logging:
+  level:
+    root: DEBUG

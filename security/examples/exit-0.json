@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0",
   "metadata": {
-    "vulnminer_version": "2.1.0",
+    "vulnminer_version": "2.1.1",
     "model_version": "2.0.1",
     "model_artifact_sha256": {
       "binary_classifier.joblib": "957e2c1d289ef641fe351d944fa21dcb556dc88a3d84a0de239ba7bbf3d604ff",
       "multilabel_classifier.joblib": "9aa9d9390d9bca16b40813ec2c9f26abe486bcc17cd9dfa496ab7b13fe729850"
     },
     "dataset_sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
-    "head_sha": "cdec9aaadfb2e7449c6d5380fb8be1eb447c4239",
-    "base_sha": "dad3a03282a206645582d058b2a997594e611445",
-    "merge_base_sha": "dad3a03282a206645582d058b2a997594e611445",
-    "project": "",
+    "head_sha": "2dc82f1cdb912ed32fab7584395c1943210905a0",
+    "base_sha": "feec6a3328b02f074446879357aa8dd79c5cfdce",
+    "merge_base_sha": "feec6a3328b02f074446879357aa8dd79c5cfdce",
+    "project": "fixture",
     "mode": "incremental",
     "standards": [
       "owasp2025",
@@ -31,14 +31,14 @@
       ],
       "preexisting_blocking_severities": []
     },
-    "started_at_utc": "2026-12-06T20:09:40.743189+00:00",
-    "repository": "espe/demo-ci",
-    "pr_number": 1,
+    "started_at_utc": "2026-12-15T04:35:42.555795+00:00",
+    "repository": null,
+    "pr_number": null,
     "source_branch": null,
     "target_branch": null,
     "actor": null,
     "run_id": null,
-    "duration_seconds": 6.3799
+    "duration_seconds": 3.1562
   },
   "scope": {
     "reason": "no_relevant_changes",

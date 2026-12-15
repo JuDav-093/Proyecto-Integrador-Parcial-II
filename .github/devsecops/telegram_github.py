@@ -10,7 +10,7 @@ from urllib.parse import urlencode, urlsplit
 import zipfile
 
 from control import PullRequest, require, sha
-from security_control import WHEEL_SHA256
+from security_control import VERSION, WHEEL_SHA256
 from telegram_notice import Context, MAX_REPORT, POLICY_SHA256, REPO_PATTERN, json_object, message_for
 
 
@@ -227,7 +227,7 @@ def collect_message(api, event, repository, default_sha, trusted_sha):
         return None
     require(execution['run_id'] == str(context.run_id) and execution['run_attempt'] == str(context.attempt)
             and execution['profile'] == context.pr.stage and execution['integration_sha'] == context.merge
-            and execution['version'] == '2.1.0' and execution['policy_sha256'] == POLICY_SHA256
+            and execution['version'] == VERSION and execution['policy_sha256'] == POLICY_SHA256
             and execution['wheel_sha256'] == WHEEL_SHA256, 'Constancia de ejecución ajena o incoherente')
     verify_workflow(api, context, run, execution, default_sha, trusted_sha)
     return message_for(context, blocked_reports(payload, context, execution))

@@ -1,4 +1,4 @@
-"""Validate VULNMINER 2.1.0 provenance and its CI report 1.0."""
+"""Validate VULNMINER provenance and its CI report 1.0."""
 
 import ast
 from importlib import util
