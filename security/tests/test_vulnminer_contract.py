@@ -12,17 +12,8 @@ BUNDLE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BUNDLE), str(BUNDLE.parent / '.github/devsecops')]
 
 from control import ControlError, gate_reasons, read_json
-from security_control import scan_accepted, validate_analysis, verify_bundle
+from security_control import VERSION, WHEEL, scan_accepted, validate_analysis, verify_bundle
 import vulnminer_contract as contract
-
-
-# verification.json lists a different Windows run. Pin the commits from the hashed samples.
-WINDOWS_EXAMPLE_COMMITS = (
-    'dad3a03282a206645582d058b2a997594e611445',
-    'cdec9aaadfb2e7449c6d5380fb8be1eb447c4239',
-    'bc0471f8ef7d2bfc6a94526c59d447c70391fde5',
-    '2c91c2f8f0b5bc24e41e208eab956fd0265ae742',
-)
 
 
 class ReportContractTests(unittest.TestCase):
@@ -37,11 +28,12 @@ class ReportContractTests(unittest.TestCase):
             directory /= 'ubuntu'
         source = directory / f'exit-{code}.json'
         recorded = self.verification[platform]['cases'][code]
-        base, head = (WINDOWS_EXAMPLE_COMMITS[code:code + 2] if platform == 'windows'
-                      else (recorded['base_sha'], recorded['head_sha']))
-        expected = {'bundle_hashes': self.hashes, 'base_sha': base, 'analyzed_sha': head, 'comparison_sha': base,
-                    'mode': 'incremental', 'repo': 'espe/demo-ci', 'pr_number': 1,
-                    'version': '2.1.0', 'model_version': '2.0.1', 'schema_version': '1.0',
+        expected = {'bundle_hashes': self.hashes, 'base_sha': recorded['base_sha'],
+                    'analyzed_sha': recorded['head_sha'], 'comparison_sha': recorded['comparison_sha'],
+                    'mode': recorded['mode'], 'repo': recorded['repository'], 'pr_number': recorded['pr_number'],
+                    'source': recorded['source_branch'], 'target': recorded['target_branch'],
+                    'actor': recorded['actor'], 'run_id': recorded['run_id'],
+                    'version': VERSION, 'model_version': '2.0.1', 'schema_version': '1.0',
                     'policy_sha256': self.hashes['security-policy.yml']}
         return source, expected, recorded['summary']['findings_blocking']
 
@@ -112,7 +104,7 @@ class ReportContractTests(unittest.TestCase):
         self.assertFalse(scan_accepted({'exit_code': 3, 'report_valid': True, 'status': 'passed'}))
 
     def test_tampering_with_supplier_or_consumer_inputs_fails_integrity(self):
-        for name in ('security-policy.yml', 'vulnminer-2.1.0-py3-none-any.whl',
+        for name in ('security-policy.yml', WHEEL,
                      'SHA256SUMS', 'model-manifest.json', 'vulnminer_contract.py'):
             with self.subTest(name=name), TemporaryDirectory() as output:
                 copy = Path(output) / 'bundle'

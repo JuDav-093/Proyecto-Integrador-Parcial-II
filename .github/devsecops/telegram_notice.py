@@ -11,6 +11,7 @@ from time import sleep
 
 from control import ControlError, PullRequest, require, sha
 from evidence import EPHEMERAL_HEX, PRIVATE_DATA
+from security_control import VERSION
 
 
 POLICY_SHA256 = 'fcf96a659b422709f083ca45c72fdd6234bc01794755591a1dc3d5f00de6b538'
@@ -115,7 +116,7 @@ def validate_report(context, label, report):
                 'base_sha': context.pr.base.commit, 'run_id': str(context.run_id),
                 'head_sha': context.merge if label == 'merge' else context.pr.head.commit,
                 'mode': 'incremental' if context.pr.stage == 'dev' else 'full',
-                'vulnminer_version': '2.1.0', 'model_version': '2.0.1', 'model_artifact_sha256': MODELS}
+                'vulnminer_version': VERSION, 'model_version': '2.0.1', 'model_artifact_sha256': MODELS}
     require(all(metadata.get(key) == value for key, value in expected.items())
             and type(metadata.get('policy')) is dict and metadata['policy'].get('sha256') == POLICY_SHA256,
             'El reporte no coincide con la ejecución, el PR, el modelo o la política')
