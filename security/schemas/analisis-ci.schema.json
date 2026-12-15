@@ -1,0 +1,1363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VULNMINER 2.1.0 — analisis-ci.json 1.0",
+  "description": "Esquema derivado de los productores del wheel original. Los SHA, las sumas de los conteos y la coherencia con la ejecución se contrastan además con el contexto externo del pipeline.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "files": {
+      "$ref": "#/$defs/files"
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/head_finding"
+      }
+    },
+    "comparison": {
+      "$ref": "#/$defs/comparison"
+    },
+    "result": {
+      "$ref": "#/$defs/result"
+    }
+  },
+  "required": [
+    "schema_version",
+    "metadata",
+    "scope",
+    "files",
+    "summary",
+    "findings",
+    "comparison",
+    "result"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "properties": {
+              "exit_code": {
+                "const": 0
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "result": {
+            "properties": {
+              "status": {
+                "const": "passed"
+              },
+              "security_decision": {
+                "const": "policy_satisfied"
+              },
+              "errors": {
+                "maxItems": 0
+              }
+            }
+          },
+          "summary": {
+            "properties": {
+              "findings_blocking": {
+                "const": 0
+              }
+            }
+          },
+          "metadata": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "incremental",
+                  "full"
+                ]
+              },
+              "base_sha": {
+                "$ref": "#/$defs/git_id"
+              },
+              "head_sha": {
+                "$ref": "#/$defs/git_id"
+              },
+              "merge_base_sha": {
+                "$ref": "#/$defs/git_id"
+              },
+              "dataset_sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "policy": {
+                "$ref": "#/$defs/policy"
+              },
+              "model_artifact_sha256": {
+                "$ref": "#/$defs/artifacts"
+              },
+              "model_version": {
+                "type": "string"
+              },
+              "vulnminer_version": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "properties": {
+              "exit_code": {
+                "const": 1
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "result": {
+            "properties": {
+              "status": {
+                "const": "blocked"
+              },
+              "security_decision": {
+                "const": "policy_violated"
+              },
+              "errors": {
+                "maxItems": 0
+              }
+            }
+          },
+          "summary": {
+            "properties": {
+              "findings_blocking": {
+                "minimum": 1
+              }
+            }
+          },
+          "metadata": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "incremental",
+                  "full"
+                ]
+              },
+              "base_sha": {
+                "$ref": "#/$defs/git_id"
+              },
+              "head_sha": {
+                "$ref": "#/$defs/git_id"
+              },
+              "merge_base_sha": {
+                "$ref": "#/$defs/git_id"
+              },
+              "dataset_sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "policy": {
+                "$ref": "#/$defs/policy"
+              },
+              "model_artifact_sha256": {
+                "$ref": "#/$defs/artifacts"
+              },
+              "model_version": {
+                "type": "string"
+              },
+              "vulnminer_version": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "properties": {
+              "exit_code": {
+                "const": 2
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "result": {
+            "properties": {
+              "status": {
+                "const": "error"
+              },
+              "security_decision": {
+                "const": "assessment_failed"
+              },
+              "errors": {
+                "minItems": 1
+              }
+            }
+          },
+          "summary": {
+            "properties": {
+              "findings_blocking": {
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "git_id": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+    },
+    "finding_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{24}$"
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "pending_review": {
+          "enum": [
+            "by_severity",
+            "block"
+          ]
+        },
+        "uncategorized": {
+          "enum": [
+            "warn",
+            "block"
+          ]
+        },
+        "analysis_errors": {
+          "enum": [
+            "warn",
+            "error"
+          ]
+        },
+        "unsupported_files": {
+          "enum": [
+            "warn",
+            "error"
+          ]
+        },
+        "incomplete_analysis": {
+          "enum": [
+            "warn",
+            "error"
+          ]
+        },
+        "blocking_severities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "informational"
+            ]
+          }
+        },
+        "preexisting_blocking_severities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "informational"
+            ]
+          }
+        }
+      },
+      "required": [
+        "version",
+        "sha256",
+        "pending_review",
+        "uncategorized",
+        "analysis_errors",
+        "unsupported_files",
+        "incomplete_analysis",
+        "blocking_severities",
+        "preexisting_blocking_severities"
+      ],
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "binary_classifier.joblib": {
+          "$ref": "#/$defs/sha256"
+        },
+        "multilabel_classifier.joblib": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "binary_classifier.joblib",
+        "multilabel_classifier.joblib"
+      ],
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "vulnminer_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model_artifact_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/artifacts"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dataset_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "head_sha": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/git_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "base_sha": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/git_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "merge_base_sha": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/git_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "project": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "description": "incremental o full en una ejecución satisfactoria o bloqueada. Un valor inválido puede quedar registrado cuando se informa el error."
+        },
+        "standards": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "owasp2025"
+            },
+            {
+              "const": "api2023"
+            }
+          ],
+          "items": false,
+          "minItems": 2
+        },
+        "policy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/policy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "started_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "repository": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pr_number": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_branch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_branch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "vulnminer_version",
+        "model_version",
+        "model_artifact_sha256",
+        "dataset_sha256",
+        "head_sha",
+        "base_sha",
+        "merge_base_sha",
+        "project",
+        "mode",
+        "standards",
+        "policy",
+        "started_at_utc",
+        "duration_seconds",
+        "repository",
+        "pr_number",
+        "source_branch",
+        "target_branch",
+        "actor",
+        "run_id"
+      ],
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "enum": [
+            null,
+            "requested_full",
+            "cross_component_or_uncertain_change",
+            "root_or_changed_service",
+            "affected_services",
+            "no_relevant_changes"
+          ]
+        },
+        "identified_components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/component"
+          }
+        },
+        "analyzed_component_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "reason",
+        "identified_components",
+        "analyzed_component_paths"
+      ],
+      "additionalProperties": false
+    },
+    "component": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "framework": {
+          "type": "string"
+        },
+        "total_files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "role": {
+          "enum": [
+            "servicio",
+            "orquestación"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "path",
+        "languages",
+        "framework",
+        "total_files",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "object",
+      "properties": {
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/change"
+          }
+        },
+        "analyzed_directly": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "analyzed_by_context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path_reason"
+          }
+        },
+        "unsupported": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path_reason"
+          }
+        },
+        "deleted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "changes",
+        "analyzed_directly",
+        "analyzed_by_context",
+        "excluded",
+        "unsupported",
+        "deleted"
+      ],
+      "additionalProperties": false
+    },
+    "change": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "added",
+            "modified",
+            "deleted",
+            "renamed",
+            "type_changed"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "source",
+            "configuration",
+            "dependency",
+            "other"
+          ]
+        },
+        "previous_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "previous_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "source",
+                "configuration",
+                "dependency",
+                "other"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "status",
+        "kind",
+        "previous_path",
+        "previous_kind"
+      ],
+      "additionalProperties": false
+    },
+    "path_reason": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "microservices_identified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "microservices_analyzed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_modified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_analyzed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_analyzed_directly": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_analyzed_by_context": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_excluded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_unsupported": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_deleted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findings_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findings_blocking": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findings_nonblocking": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findings_pending_review": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findings_resolved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "analysis_errors": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "microservices_identified",
+        "microservices_analyzed",
+        "files_modified",
+        "files_analyzed",
+        "files_analyzed_directly",
+        "files_analyzed_by_context",
+        "files_excluded",
+        "files_unsupported",
+        "files_deleted",
+        "findings_total",
+        "findings_blocking",
+        "findings_nonblocking",
+        "findings_pending_review",
+        "findings_resolved",
+        "analysis_errors"
+      ],
+      "additionalProperties": false
+    },
+    "head_finding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/finding_id"
+        },
+        "service": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "language": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "owasp_web": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:A(?:0[1-9]|10):2025|API(?:[1-9]|10):2023)$"
+            },
+            {
+              "const": "None"
+            }
+          ]
+        },
+        "owasp_api": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:A(?:0[1-9]|10):2025|API(?:[1-9]|10):2023)$"
+            },
+            {
+              "const": "None"
+            }
+          ]
+        },
+        "owasp_web_categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:A(?:0[1-9]|10):2025|API(?:[1-9]|10):2023)$"
+          }
+        },
+        "owasp_api_categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:A(?:0[1-9]|10):2025|API(?:[1-9]|10):2023)$"
+          }
+        },
+        "category_scores": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^(?:A(?:0[1-9]|10):2025|API(?:[1-9]|10):2023)$"
+          }
+        },
+        "cwe": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "confidence_type": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "Crítica",
+            "Alta",
+            "Media",
+            "Baja",
+            "Informativa"
+          ]
+        },
+        "severity_justification": {
+          "type": "string"
+        },
+        "recommendation": {
+          "type": "string"
+        },
+        "verification_status": {
+          "enum": [
+            "Pendiente de revisión",
+            "Requiere verificación"
+          ]
+        },
+        "code_snippet": {
+          "const": ""
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/sha256"
+        },
+        "change_relation": {
+          "enum": [
+            "direct",
+            "context"
+          ]
+        },
+        "change_status": {
+          "enum": [
+            "new",
+            "preexisting",
+            "modified",
+            "unknown"
+          ]
+        },
+        "previous_finding_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/finding_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "blocking": {
+          "type": "boolean"
+        },
+        "blocking_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "service",
+        "file",
+        "line",
+        "line_end",
+        "column",
+        "language",
+        "description",
+        "evidence",
+        "owasp_web",
+        "owasp_api",
+        "owasp_web_categories",
+        "owasp_api_categories",
+        "category_scores",
+        "cwe",
+        "confidence",
+        "confidence_type",
+        "severity",
+        "severity_justification",
+        "recommendation",
+        "verification_status",
+        "code_snippet",
+        "fingerprint",
+        "change_relation",
+        "change_status",
+        "previous_finding_id",
+        "blocking",
+        "blocking_reasons"
+      ],
+      "additionalProperties": false
+    },
+    "baseline_finding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/finding_id"
+        },
+        "service": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "language": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "owasp_web": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:A(?:0[1-9]|10):2025|API(?:[1-9]|10):2023)$"
+            },
+            {
+              "const": "None"
+            }
+          ]
+        },
+        "owasp_api": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:A(?:0[1-9]|10):2025|API(?:[1-9]|10):2023)$"
+            },
+            {
+              "const": "None"
+            }
+          ]
+        },
+        "owasp_web_categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:A(?:0[1-9]|10):2025|API(?:[1-9]|10):2023)$"
+          }
+        },
+        "owasp_api_categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:A(?:0[1-9]|10):2025|API(?:[1-9]|10):2023)$"
+          }
+        },
+        "category_scores": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^(?:A(?:0[1-9]|10):2025|API(?:[1-9]|10):2023)$"
+          }
+        },
+        "cwe": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "confidence_type": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "Crítica",
+            "Alta",
+            "Media",
+            "Baja",
+            "Informativa"
+          ]
+        },
+        "severity_justification": {
+          "type": "string"
+        },
+        "recommendation": {
+          "type": "string"
+        },
+        "verification_status": {
+          "enum": [
+            "Pendiente de revisión",
+            "Requiere verificación"
+          ]
+        },
+        "code_snippet": {
+          "const": ""
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/sha256"
+        },
+        "change_relation": {
+          "const": "baseline"
+        },
+        "change_status": {
+          "enum": [
+            "resolved",
+            "unknown"
+          ]
+        },
+        "previous_finding_id": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "id",
+        "service",
+        "file",
+        "line",
+        "line_end",
+        "column",
+        "language",
+        "description",
+        "evidence",
+        "owasp_web",
+        "owasp_api",
+        "owasp_web_categories",
+        "owasp_api_categories",
+        "category_scores",
+        "cwe",
+        "confidence",
+        "confidence_type",
+        "severity",
+        "severity_justification",
+        "recommendation",
+        "verification_status",
+        "code_snippet",
+        "fingerprint",
+        "change_relation",
+        "change_status",
+        "previous_finding_id"
+      ],
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "not_run",
+            "complete",
+            "incomplete"
+          ]
+        },
+        "resolved_findings": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/baseline_finding"
+              },
+              {
+                "properties": {
+                  "change_status": {
+                    "const": "resolved"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "unmatched_base_findings": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/baseline_finding"
+              },
+              {
+                "properties": {
+                  "change_status": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "analyzed_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path_reason"
+          }
+        },
+        "unsupported": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path_reason"
+          }
+        },
+        "analysis_errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path_reason"
+          }
+        },
+        "incomplete_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "resolved_findings",
+        "unmatched_base_findings"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "passed",
+            "blocked",
+            "error"
+          ]
+        },
+        "exit_code": {
+          "enum": [
+            0,
+            1,
+            2
+          ]
+        },
+        "security_decision": {
+          "enum": [
+            "policy_satisfied",
+            "policy_violated",
+            "assessment_failed"
+          ]
+        },
+        "blocking_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unevaluated_categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unevaluated_category"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "exit_code",
+        "security_decision",
+        "blocking_reasons",
+        "errors",
+        "warnings",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "issue": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "code",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "unevaluated_category": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(?:A(?:0[1-9]|10):2025|API(?:[1-9]|10):2023)$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "standard": {
+          "type": "string"
+        },
+        "primary_cwes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reference": {
+          "type": "string"
+        },
+        "evaluation_status": {
+          "const": "no_evaluada"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "standard",
+        "primary_cwes",
+        "reference",
+        "evaluation_status",
+        "reason"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

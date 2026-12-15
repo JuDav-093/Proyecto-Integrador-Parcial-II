@@ -1,0 +1,306 @@
+{
+  "software": {
+    "name": "vulnminer",
+    "version": "2.1.1",
+    "wheel": "vulnminer-2.1.1-py3-none-any.whl",
+    "bytes": 141969,
+    "sha256": "1ed0628e0f0c813805137f181c54a1f08d93a22a4c73976ccebd1d4aacfe8f35",
+    "wheel_requires_python": ">=3.11",
+    "implementation_commit": null,
+    "source_repository": "https://github.com/MartinCordero7/Modelo-Mineria-de-Datos-DSS",
+    "entry_point": "vulnminer.cli.main:app",
+    "source_baseline_commit": "1bb4ba809223fa8827eaecc7003843bb0d2652d5",
+    "source_branch": "feature/mejora-precision-analizador",
+    "source_tree_sha256": "9cf80f7c0f00ea35ec8f8285ed64af52ddf78ddacfb3ce1428e9cfe77e6cc410",
+    "source_inputs_sha256": {
+      "pyproject.toml": "c5c368936ac415ae9e405854c679ef639c1b22bbccf37117b4289f0e218ebe5d",
+      "README.md": "0223580f016c0c0a62a1aad156aa352204db133fadcfcda1b9a4e7590061f55b",
+      "src/vulnminer/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/vulnminer/analysis.py": "55f32c12cbe5dec3b2ec448a744ea0b6f2557019313d1fc7b8efd7a0c1b807dd",
+      "src/vulnminer/analyzers/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/vulnminer/analyzers/base.py": "7d51f041f96584f78556651d17e4750e7d82d67c20e63d26a867734867c2f569",
+      "src/vulnminer/analyzers/config_analyzer.py": "201e53a099bd9e792ddfbc70d15549ba47c805e11008521d8104e039b744fb04",
+      "src/vulnminer/analyzers/js_analyzer.py": "890cb6d6e99ab7895431647982b2d56a6091b4acbb48dbe64a8625493f286dae",
+      "src/vulnminer/analyzers/js_auth_context.py": "74410f8f1f5ed67242d4130569de1f2b8aa2aa7469da3f09ef0e8353d1ae1810",
+      "src/vulnminer/analyzers/js_sql_context.py": "a08a6132e28b219a693e57c57f1fcbedf083f0ce6c74a88b0900d6f08a335b1d",
+      "src/vulnminer/analyzers/python_analyzer.py": "5fb134bd57aac9519eabe215076d55b8e05f43888662f5f2a7e000508b6d05be",
+      "src/vulnminer/ci/__init__.py": "f1028bc7395f1b9d19c2a9782497530d0193c948ee08257830703cb3fc4cbd11",
+      "src/vulnminer/ci/comparison.py": "12369da071c508687b63f21e5aed5017509b6bf0112a3b142fa36473d519ba90",
+      "src/vulnminer/ci/git.py": "eb07499d0bb83667d49b7ccbaccf79c777c009212a297788851ebe612fd8b983",
+      "src/vulnminer/ci/policy.py": "64b69bb399f8e9d47b72665352b326c4ac70da46d041bb4ac4f0fa1abcc74552",
+      "src/vulnminer/ci/runner.py": "f038518be562c5b303abca46a50d2890d5dcb731f67404ae8c3c4b11b680c8eb",
+      "src/vulnminer/ci/scope.py": "ca9589249b30aea3b591bfa67ec08a0fc1376caa4ed8a8e553b3af2b379dc327",
+      "src/vulnminer/classification/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/vulnminer/classification/catalog.py": "71a9e043cfb9509787892d8ec36b275445719614ad261406a97f5e53479254b3",
+      "src/vulnminer/classification/cwe_mapper.py": "d39249962210ea2e73e1bf0928d8a8b7f916f34d8d746be15097bee0025e2f65",
+      "src/vulnminer/classification/severity.py": "34cbb99531446d7f50f73e3a29ae860b4f89bcf7e1174da326cbaeb883a88853",
+      "src/vulnminer/cli/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/vulnminer/cli/main.py": "259877525775b784e9e0fc41779c2f4ba4a38aeddb68cdb5e552b5d1f4938ef2",
+      "src/vulnminer/discovery/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/vulnminer/discovery/service_detector.py": "c05a68d1923edb3a01c955a55b994ff3a4b6e4afc4b1bc3737f8b054174a9a50",
+      "src/vulnminer/ml/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/vulnminer/ml/context_features.py": "0e517ba0665b939998d1a03305d5487a1dced5ce1acf16052260fd77e7bf5d54",
+      "src/vulnminer/ml/feature_extractor.py": "f7a1a62de75bf44fc3574b9e0d62da9d2a9765ef73743e58911aedcdbc52b975",
+      "src/vulnminer/ml/inference.py": "64e3408016c4259973a1197f85515c16332ad69d0d1b6f81ea4035e4902847fe",
+      "src/vulnminer/ml/pipeline.py": "f9c6040797681eb8274fb829a417f42ecdd2d8dd4a06efe8ef7e9a8d5fd26e78",
+      "src/vulnminer/reporting/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/vulnminer/reporting/console_reporter.py": "d48bc123bde60035a148bb6377ec6ed7ec269eb0dd6f0c406eb6d5e70a15ea14",
+      "src/vulnminer/reporting/html_reporter.py": "18d3b3a57e7d9b73fb5016dd737d95de34ce8a3687ddb1152db43298e6d99073",
+      "src/vulnminer/reporting/json_reporter.py": "213937772ded9606273be63182f472abae96d5f6f7c688980a2bfebdb66e9370",
+      "src/vulnminer/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/vulnminer/utils/sanitizer.py": "4f2e3d1288a0827bd127fb33061b878cbc59a111849d2abd4008ee6f457d68ae",
+      "src/vulnminer/resources/binary_classifier.joblib": "957e2c1d289ef641fe351d944fa21dcb556dc88a3d84a0de239ba7bbf3d604ff",
+      "src/vulnminer/resources/cwe_to_owasp2025.json": "9d6bf7cc2c85b83221fc405edeef336143bac5ac1a19b6c2ed74bacb7424e460",
+      "src/vulnminer/resources/cwe_to_owasp_api2023.json": "0c951ab1c08dbc4187873543d9f471f3d4135278ec25c8ea7222f461544f795e",
+      "src/vulnminer/resources/model_metadata.json": "3373d83376dced0647e81819790c76b3ae5e7faa21d3f467b4ccb0376dd18938",
+      "src/vulnminer/resources/multilabel_classifier.joblib": "9aa9d9390d9bca16b40813ec2c9f26abe486bcc17cd9dfa496ab7b13fe729850",
+      "src/vulnminer/resources/owasp_catalog.json": "b3f89f90c6428111ab22f1d6c9a51ce1617f995a732ed2446ea1642270af8d20"
+    }
+  },
+  "model": {
+    "version": "2.0.1",
+    "source_commit": "6bec24f14ebecd1084be845e71273e16e0c19b31",
+    "trained_at_utc": "2026-12-06T03:52:00.169928+00:00",
+    "training_python": "3.13.13",
+    "training_dependencies": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0",
+      "pandas": "3.1.1"
+    },
+    "training_method": "SEMMA, supervised binary classifier followed by a multilabel classifier",
+    "binary_estimator": "svm",
+    "multilabel_estimator": "svm",
+    "binary_score_type": "sigmoid_margin",
+    "binary_threshold": 0.46514751800066734,
+    "label_thresholds": {
+      "A01:2025": 0.4,
+      "A02:2025": 0.5,
+      "A04:2025": 0.5,
+      "A05:2025": 0.5,
+      "A06:2025": 0.5,
+      "A07:2025": 0.6,
+      "A08:2025": 0.5,
+      "A09:2025": 0.5,
+      "A10:2025": 0.5,
+      "API1:2023": 0.5,
+      "API2:2023": 0.5,
+      "API3:2023": 0.5,
+      "API7:2023": 0.5,
+      "API8:2023": 0.5
+    },
+    "labels_in_model_order": [
+      "A01:2025",
+      "A02:2025",
+      "A04:2025",
+      "A05:2025",
+      "A06:2025",
+      "A07:2025",
+      "A08:2025",
+      "A09:2025",
+      "A10:2025",
+      "API1:2023",
+      "API2:2023",
+      "API3:2023",
+      "API7:2023",
+      "API8:2023"
+    ],
+    "location": "vulnminer/resources/ inside the wheel and the installed package",
+    "loader": "vulnminer.ml.inference.load_models",
+    "artifacts_sha256": {
+      "binary_classifier.joblib": "957e2c1d289ef641fe351d944fa21dcb556dc88a3d84a0de239ba7bbf3d604ff",
+      "multilabel_classifier.joblib": "9aa9d9390d9bca16b40813ec2c9f26abe486bcc17cd9dfa496ab7b13fe729850"
+    },
+    "resource_files": {
+      "binary_classifier.joblib": {
+        "wheel_path": "vulnminer/resources/binary_classifier.joblib",
+        "bytes": 10603,
+        "sha256": "957e2c1d289ef641fe351d944fa21dcb556dc88a3d84a0de239ba7bbf3d604ff"
+      },
+      "cwe_to_owasp2025.json": {
+        "wheel_path": "vulnminer/resources/cwe_to_owasp2025.json",
+        "bytes": 10870,
+        "sha256": "9d6bf7cc2c85b83221fc405edeef336143bac5ac1a19b6c2ed74bacb7424e460"
+      },
+      "cwe_to_owasp_api2023.json": {
+        "wheel_path": "vulnminer/resources/cwe_to_owasp_api2023.json",
+        "bytes": 686,
+        "sha256": "0c951ab1c08dbc4187873543d9f471f3d4135278ec25c8ea7222f461544f795e"
+      },
+      "model_metadata.json": {
+        "wheel_path": "vulnminer/resources/model_metadata.json",
+        "bytes": 100688,
+        "sha256": "3373d83376dced0647e81819790c76b3ae5e7faa21d3f467b4ccb0376dd18938"
+      },
+      "multilabel_classifier.joblib": {
+        "wheel_path": "vulnminer/resources/multilabel_classifier.joblib",
+        "bytes": 52501,
+        "sha256": "9aa9d9390d9bca16b40813ec2c9f26abe486bcc17cd9dfa496ab7b13fe729850"
+      },
+      "owasp_catalog.json": {
+        "wheel_path": "vulnminer/resources/owasp_catalog.json",
+        "bytes": 14768,
+        "sha256": "b3f89f90c6428111ab22f1d6c9a51ce1617f995a732ed2446ea1642270af8d20"
+      }
+    },
+    "source_verification": "Git blob bytes for Joblib files and Git content after LF normalization for packaged JSON. Listed hashes refer to original wheel bytes."
+  },
+  "dataset_provenance": {
+    "version": "2.0.1",
+    "sha256": "7a44ac2c7fa126d847d021aea2f27d48159245ff554c8c5f5fdbe408945948a7",
+    "partition_sha256": {
+      "train": "419968529855ebf2bb54090ec49469706ea5657e253bab9bbee3d21db7faeecc",
+      "val": "47551e26ac196faa082238f8469d9b9f46d0abc5ced49c08065401bb2b4409f0",
+      "test": "01bd3ce33a36e87bf910d037a6e3cc0e2079f294c31278e789bf3d9ef4c72856"
+    },
+    "records": 706,
+    "reference_negatives": 265,
+    "source_documentation": "docs/DATASET.md",
+    "added_sources_manifest": "data/metadata/dataset_additions_v2_0_1.json",
+    "source_references": [
+      "https://doi.org/10.5281/zenodo.13870382",
+      "https://doi.org/10.5281/zenodo.18195839",
+      "https://github.com/fastapi/full-stack-fastapi-template/tree/a79cf1cd4c4b3884b24a9361844726736ae423fb",
+      "https://github.com/nestjs/nest/tree/83d65dc57a82d81e640626e235bec280e2c791aa"
+    ],
+    "included_in_bundle": false
+  },
+  "runtime": {
+    "lock": "requirements-ci.lock",
+    "lock_sha256": "642c32004d4639c5f223787322315ecb43da6871d177bea0b3cdf79abbea82ff",
+    "dependency_index": "https://pypi.org/simple",
+    "verified_windows": {
+      "python": "3.13.13",
+      "architecture": "AMD64"
+    },
+    "verified_ubuntu": {
+      "python": "3.12.12",
+      "architecture": "x86_64",
+      "distribution": "Ubuntu 24.04.5 LTS"
+    },
+    "dependencies": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "cloudpickle": "3.1.3",
+      "colorama": "0.4.6",
+      "joblib": "1.6.0",
+      "markdown-it-py": "4.3.0",
+      "mdurl": "0.1.2",
+      "narwhals": "2.30.0",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.0",
+      "pyyaml": "6.0.4",
+      "rich": "15.0.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "shellingham": "1.5.4",
+      "threadpoolctl": "3.8.0",
+      "tree-sitter": "0.27.0",
+      "tree-sitter-javascript": "0.25.0",
+      "tree-sitter-typescript": "0.23.2",
+      "typer": "0.29.2",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5"
+    },
+    "windows_only_dependencies": [
+      "colorama"
+    ],
+    "tree_sitter_grammars": [
+      "JavaScript",
+      "TypeScript",
+      "TSX"
+    ],
+    "python_parser": "ast from the Python standard library",
+    "verification": "verification.json",
+    "target_ubuntu": {
+      "python": "3.12.12",
+      "architecture": "x86_64",
+      "distribution": "Ubuntu 24.04.5 LTS"
+    },
+    "validation_lock": {
+      "path": "report-validation.lock",
+      "sha256": "9f7750b53e4b78781f0ab6b4e9c2a087506b623b6024590a2df4899bd0f8e65f"
+    }
+  },
+  "policy": {
+    "path": "security-policy.yml",
+    "sha256": "fcf96a659b422709f083ca45c72fdd6234bc01794755591a1dc3d5f00de6b538"
+  },
+  "report": {
+    "schema_version": "1.0",
+    "schema": "schemas/analisis-ci.schema.json",
+    "ci_exit_codes": [
+      0,
+      1,
+      2
+    ],
+    "reference_schema_sha256": "82f052dfcf313c56a4987d820ef20144f570bc7af3952b24573e795458eae4fe"
+  },
+  "owasp_standards": {
+    "owasp2025": "OWASP Top 10:2025",
+    "api2023": "OWASP API Security Top 10:2023"
+  },
+  "known_limitations": [
+    "La detección crítica de extremo a extremo no está acreditada. El modelo no emite Crítica.",
+    "Los 78 hallazgos sin categoría continúan pendientes de revisión.",
+    "La política original devuelve código 1 sobre el árbol DSS evaluado.",
+    "La política warn devuelve código 0 únicamente en la simulación local realizada.",
+    "No se ha autorizado una modificación de la política efectiva.",
+    "La validación del candidato en Ubuntu 24.04 x86-64 con CPython 3.12.12 queda pendiente.",
+    "La corrección contextual se limita a los patrones verificables por AST en JavaScript y TypeScript.",
+    "The classifier can produce false positives and false negatives. Some catalogue categories have no trained classifier or lack test support.",
+    "The incremental context strategy is heuristic and does not build a cross-file dependency graph.",
+    "Unanalysed formats, excluded paths and file limits restrict coverage. Dependency manifests are analysed statically, without a CVE inventory.",
+    "Exit code 0 only means the security policy was satisfied for the analysed scope."
+  ],
+  "licensing": {
+    "notices": "LICENSES.md",
+    "software_and_model_redistribution_license": null
+  },
+  "status": "local_integration_candidate_not_activated",
+  "baseline_software": {
+    "name": "vulnminer",
+    "version": "2.1.0",
+    "wheel": "vulnminer-2.1.0-py3-none-any.whl",
+    "bytes": 139220,
+    "sha256": "91f599d083911a4b11f2fe96296a61e5ed05cbcbfc3d1f989c42e9bf260562d9",
+    "wheel_requires_python": ">=3.11",
+    "implementation_commit": "8ddaa943b1b9ce99ceb56fda43a2bcd9be01b9fa",
+    "source_repository": "https://github.com/MartinCordero7/Modelo-Mineria-de-Datos-DSS",
+    "entry_point": "vulnminer.cli.main:app"
+  },
+  "contract": {
+    "schema_version": "1.0",
+    "ci_exit_codes": [
+      0,
+      1,
+      2
+    ],
+    "reference_schema_sha256": "82f052dfcf313c56a4987d820ef20144f570bc7af3952b24573e795458eae4fe"
+  },
+  "build": {
+    "python": "3.13.13",
+    "setuptools": "84.2.1",
+    "source_date_epoch": 1796588060,
+    "clean_identical_builds": 2,
+    "resource_files_identical_to_baseline": true
+  },
+  "baseline_validation": "referencia-2.1.0/verification.json",
+  "evidence": {
+    "windows_examples": "security/examples/",
+    "pytest": {
+      "passed": 87,
+      "path": "evidencia/pytest.log"
+    },
+    "comparison": "evidencia/comparacion-dss.json",
+    "policy_simulations": "evidencia/simulacion-politicas.json",
+    "critical_detection_end_to_end_accredited": false,
+    "original_candidate_manifest": {
+      "path": "evidencia/model-manifest-candidato-original.json",
+      "sha256": "6df133cd298d75ba131d3c2e9407a6df74ac67262f298d6d44be12f64441ce1a"
+    }
+  }
+}

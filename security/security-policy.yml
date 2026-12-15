@@ -1,0 +1,8 @@
+version: 1
+blocking_severities: [critical, high]
+pending_review: by_severity
+uncategorized: block
+analysis_errors: error
+unsupported_files: warn
+incomplete_analysis: error
+preexisting_blocking_severities: []
