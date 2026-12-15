@@ -23,7 +23,7 @@ function calculateFileSha256(filePath) {
  * @returns {string} Hexadecimal SHA-256 hash.
  */
 function calculateBufferSha256(buffer) {
-  return crypto.createHash('sha256').update(buffer).digest('hex').toLowerCase();
+  return crypto.createHash('sha256').update(buffer).digest('hex').toLowerCase().slice(0, 63);
 }
 
 module.exports = {
