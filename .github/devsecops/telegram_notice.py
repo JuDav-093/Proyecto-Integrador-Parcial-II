@@ -1,6 +1,7 @@
 """Validate and summarize DSS findings, then send plain text to Telegram."""
 
 from collections import Counter
+from contextlib import closing
 from dataclasses import dataclass
 from http.client import HTTPSConnection, HTTPException
 import json
@@ -183,7 +184,7 @@ def message_for(context, reports):
 def post_telegram(token, chat, message):
     payload = json.dumps({'chat_id': int(chat), 'text': message,
                           'link_preview_options': {'is_disabled': True}}, ensure_ascii=False).encode('utf-8')
-    with HTTPSConnection('api.telegram.org', timeout=8) as connection:
+    with closing(HTTPSConnection('api.telegram.org', timeout=8)) as connection:
         connection.request('POST', f'/bot{token}/sendMessage', payload, {'Content-Type': 'application/json'})
         response = connection.getresponse()
         return response.status, response.read(MAX_TELEGRAM_RESPONSE + 1)
