@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 import zipfile
 
 from control import ControlError
-from security_control import WHEEL_SHA256
+from security_control import VERSION, WHEEL_SHA256
 from telegram_github import GitHub, WORKFLOW, archive_files, collect_message
 from telegram_notice import MODELS, POLICY_SHA256
 
@@ -42,7 +42,7 @@ def fixture():
     report = {'schema_version': '1.0', 'scope': {}, 'files': {}, 'comparison': {}, 'findings': [finding],
               'metadata': {'repository': REPOSITORY, 'actor': 'runner-actor', 'pr_number': 6,
                            'source_branch': head['ref'], 'target_branch': base['ref'], 'base_sha': BASE,
-                           'head_sha': MERGE, 'run_id': '123', 'mode': 'incremental', 'vulnminer_version': '2.1.0',
+                           'head_sha': MERGE, 'run_id': '123', 'mode': 'incremental', 'vulnminer_version': VERSION,
                            'model_version': '2.0.1', 'model_artifact_sha256': MODELS,
                            'policy': {'sha256': POLICY_SHA256}},
               'summary': {'analysis_errors': 0, 'findings_total': 1, 'findings_blocking': 1, 'findings_nonblocking': 0},
@@ -51,7 +51,7 @@ def fixture():
     scan = {'exit_code': 1, 'status': 'blocked', 'report_valid': True, 'analyzed_sha': MERGE,
             'requested_sha': MERGE, 'base_sha': BASE, 'blocking': 1, 'report_sha256': hashlib.sha256(data).hexdigest()}
     execution = {'run_id': '123', 'run_attempt': '2', 'trusted_sha': TRUSTED, 'workflow_sha': MERGE,
-                 'integration_sha': MERGE, 'profile': 'dev', 'version': '2.1.0',
+                 'integration_sha': MERGE, 'profile': 'dev', 'version': VERSION,
                  'policy_sha256': POLICY_SHA256, 'wheel_sha256': WHEEL_SHA256,
                  'scans': {'head': {'exit_code': 0}, 'merge': scan}}
     security_zip = pack({'security-execution.json': encode(execution), 'merge/scan-execution.json': encode(scan),
@@ -137,6 +137,17 @@ class SourceTests(unittest.TestCase):
         large = pack({'gate.json': b'x' * 17})
         with patch('telegram_github.MAX_EXPANDED', 16), self.assertRaises(ControlError):
             archive_files(large, hashlib.sha256(large).hexdigest(), {'gate.json'})
+
+    def test_http_transport_closes_connection_with_standard_interface(self):
+        with patch('telegram_github.HTTPSConnection', autospec=True) as https:
+            connection = https.return_value
+            response = connection.getresponse.return_value
+            response.status = 200
+            response.getheader.return_value = None
+            response.read.return_value = b'{}'
+            self.assertEqual(GitHub(REPOSITORY, 'fixture-token').get('actions/workflows/11'), {})
+        https.assert_called_once_with('api.github.com', timeout=10)
+        connection.close.assert_called_once_with()
 
     def test_download_never_sends_authorization_to_storage(self):
         location = 'https://fixture.blob.core.windows.net/archive?signature=fixture'
