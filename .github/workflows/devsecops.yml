@@ -42,6 +42,8 @@ jobs:
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
         with:
           python-version: '3.12.12'
+      - name: Verificar SHA-256 del wheel candidato
+        run: echo "1ed0628e0f0c813805137f181c54a1f08d93a22a4c73976ccebd1d4aacfe8f35  candidate/security/vulnminer-2.1.1-py3-none-any.whl" | sha256sum --check --strict
       - name: Instalar VULNMINER y dependencias bloqueadas por hash
         run: |
           python -m venv "$RUNNER_TEMP/vulnminer-venv"
