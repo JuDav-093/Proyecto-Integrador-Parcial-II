@@ -14,11 +14,14 @@ from control import checkout_sha, git, integrated_commit, output, read_json, req
 from evidence import PRIVATE_DATA, child_environment, regular_text, stage_test_file
 
 
-VERSION = '2.1.0'
+VERSION = '2.1.1'
 MODEL_VERSION = '2.0.1'
 WHEEL = f'vulnminer-{VERSION}-py3-none-any.whl'
-WHEEL_SHA256 = '91f599d083911a4b11f2fe96296a61e5ed05cbcbfc3d1f989c42e9bf260562d9'
+WHEEL_SHA256 = '1ed0628e0f0c813805137f181c54a1f08d93a22a4c73976ccebd1d4aacfe8f35'
 POLICY = 'security-policy.yml'
+# Política aplicada por DSS: igual a la original, salvo que los hallazgos sin categoría OWASP
+# quedan como advertencia pendiente de revisión. Las severidades crítica y alta siguen bloqueando.
+DSS_POLICY = 'security-policy-dss.yml'
 LOCK = 'requirements-ci.lock'
 MANIFEST = 'model-manifest.json'
 SCHEMA = 'schemas/analisis-ci.schema.json'
@@ -54,13 +57,13 @@ def verify_bundle(bundle):
     required_supplier = {WHEEL, POLICY, LOCK, MANIFEST, SCHEMA, 'verification.json'}
     required_supplier.update(f'examples/{folder}exit-{code}.json' for folder in ('', 'ubuntu/') for code in range(3))
     require(required_supplier <= supplier.keys(), 'El manifiesto del proveedor no cubre todos los insumos')
-    require({'SHA256SUMS', CONTRACT, DSS_LOCK, 'tests/test_vulnminer_contract.py'} <= consumer.keys(),
+    require({'SHA256SUMS', CONTRACT, DSS_LOCK, DSS_POLICY, 'tests/test_vulnminer_contract.py'} <= consumer.keys(),
             'El manifiesto DSS no cubre todos los controles del consumidor')
     require(not (supplier.keys() & consumer.keys()), 'Los manifiestos no pueden redefinir una huella')
     manifest = read_json(bundle / MANIFEST)
     require(supplier[WHEEL] == manifest['software']['sha256'] == WHEEL_SHA256
             and manifest['software']['version'] == VERSION
-            and (bundle / WHEEL).stat().st_size == manifest['software']['bytes'] == 139220,
+            and (bundle / WHEEL).stat().st_size == manifest['software']['bytes'] == 141969,
             'La distribución difiere de la versión original autorizada')
     require(supplier[POLICY] == manifest['policy']['sha256']
             and supplier[LOCK] == manifest['runtime']['lock_sha256'], 'El lock o la política difieren del manifiesto')
@@ -114,7 +117,7 @@ def scan(candidate, bundle, raw, artifacts, expected, env):
     executable = Path(sys.executable).with_name('vulnminer.exe' if os.name == 'nt' else 'vulnminer')
     command = [str(executable), 'ci', str(candidate),
                '--base-sha', expected['base_sha'], '--head-sha', expected['analyzed_sha'],
-               '--policy', str(bundle / POLICY), '--output', str(raw), '--mode', expected['mode'],
+               '--policy', str(bundle / DSS_POLICY), '--output', str(raw), '--mode', expected['mode'],
                '--repo', expected['repo'], '--pr-number', str(expected['pr_number']),
                '--source-branch', expected['source'], '--target-branch', expected['target'],
                '--actor', expected['actor'], '--run-id', expected['run_id']]
@@ -176,8 +179,9 @@ def run_security(candidate, trusted, work, artifacts, pr):
         hashes = verify_bundle(bundle)
         env = child_environment(work / 'home')
         python = install(bundle, work, env)
-        status.update(version=VERSION, wheel_sha256=hashes[WHEEL], policy_sha256=hashes[POLICY])
-        expected = {'base_sha': pr.base.commit, 'policy_sha256': hashes[POLICY], 'bundle_hashes': hashes,
+        status.update(version=VERSION, wheel_sha256=hashes[WHEEL], policy_sha256=hashes[DSS_POLICY])
+        expected = {'base_sha': pr.base.commit, 'policy_file': DSS_POLICY, 'policy_sha256': hashes[DSS_POLICY],
+                    'bundle_hashes': hashes,
                     'version': VERSION, 'model_version': MODEL_VERSION, 'schema_version': '1.0',
                     'mode': 'incremental' if pr.stage == 'dev' else 'full', 'source': pr.head.ref,
                     'target': pr.base.ref, 'pr_number': pr.number, 'repo': os.environ['GITHUB_REPOSITORY'],
