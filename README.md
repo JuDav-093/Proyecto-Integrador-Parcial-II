@@ -3,7 +3,7 @@
 > **Universidad de las Fuerzas Armadas ESPE**  
 > **Departamento de Ciencias de la Computación**  
 > **Asignatura: Desarrollo de Software Seguro**  
-> **Fecha de entrega:** 04/11/2026  
+> **Fecha de entrega:** 15/12/2026  
 
 ---
 
@@ -40,7 +40,7 @@ El arranque del stack deja vacía la base de usuarios de AUTH. El ejecutor crea 
 
 ## Integración DevSecOps
 
-El flujo de Pull Requests es `feature/* → dev → test → main`. GitHub Actions ejecuta el perfil del destino y reúne los resultados en **DevSecOps Gate**. Las promociones entre `dev`, `test` y `main` usan las ramas de `arielll669/Proyecto_P2_DSS`.
+El flujo de Pull Requests es `feature/* → dev → test → main`. GitHub Actions ejecuta el perfil del destino y reúne los resultados en **DevSecOps Gate**. Las promociones entre `dev`, `test` y `main` usan las ramas de `JuDav-093/Proyecto-Integrador-Parcial-II`.
 
 ```bash
 PYTHONPATH=.github/devsecops python -B -m unittest discover -s .github/devsecops/tests -v
@@ -49,13 +49,43 @@ actionlint .github/workflows/devsecops.yml
 
 Para habilitar el análisis se requiere el wheel VULNMINER 2.1.0, la política revisada, el contrato del reporte 1.0 y el snapshot protegido identificado por `DSS_CI_TRUSTED_SHA`. La aplicación del Gate como comprobación obligatoria requiere configurar y verificar la protección remota. Consulta el [flujo, los insumos y la puesta en servicio](docs/pipeline-devsecops.md).
 
+## Entregables del Proyecto Integrador (Parcial II)
+
+| Entregable del enunciado | Ubicación |
+| --- | --- |
+| Repositorio y flujo `feature/* → dev → test → main` | Este repositorio. Las reglas de ramas se describen en la [guía de puesta en servicio](docs/preparacion-github-actions.md). |
+| Modelo de minería de datos (VULNMINER, SEMMA) | Rama protegida `ci-trusted`, carpeta `security/`: wheel 2.1.1, política, manifiesto del modelo y esquema del reporte JSON |
+| Workflows de GitHub Actions | [`devsecops.yml`](.github/workflows/devsecops.yml) y [`telegram-notifications.yml`](.github/workflows/telegram-notifications.yml) |
+| Diagrama de arquitectura | [Arquitectura ampliada](docs/arquitectura-ampliada.md) y [diagrama del pipeline](docs/pipeline-devsecops.md) |
+| Notificaciones por Telegram | [Integración con Telegram](docs/integracion-telegram.md); secretos `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` |
+| Reportes del modelo | Artefactos `dss-security-*` de cada ejecución y [reportes locales de VULNMINER 2.1.1](docs/evidencias/vulnminer-2.1.1-local/) |
+| Escenarios E01–E12 | Procedimientos y estado en la [guía de puesta en servicio](docs/preparacion-github-actions.md) |
+
+### Resultado del modelo sobre `dev` (15/12/2026)
+
+VULNMINER 2.1.1, instalado desde `ci-trusted`, se ejecutó en modo completo sobre `dev` (`f1cbaba`), con `main` (`952bed1`) como base.
+
+| Política | Código | Hallazgos | Bloqueantes | Motivo |
+| --- | ---: | ---: | ---: | --- |
+| Vigente (`uncategorized: block`) | 1 | 664 | 78 | Los 78 son de severidad informativa y sin categoría OWASP (`uncategorized_finding`). No hay hallazgos críticos ni altos. |
+| DSS adoptada (`uncategorized: warn`) | 0 | 664 | 0 | Los hallazgos sin categoría quedan como advertencia pendiente de revisión. Se siguen bloqueando las severidades crítica y alta. |
+
+Con la política vigente, las promociones `dev → test` y `test → main` (E06 y E07) quedan bloqueadas aunque no existan hallazgos críticos ni altos. El equipo decidió adoptar la política propuesta. El cambio se integra en `ci-trusted` mediante PR desde la rama `feature/politica-dss-no-categorizados`.
+
+- La política original del proveedor (`security/security-policy.yml`) se conserva sin cambios, junto con su huella en `SHA256SUMS`.
+- El control aplica `security/security-policy-dss.yml`, que solo cambia `uncategorized: block` por `uncategorized: warn`. Su huella SHA-256 (`5a02eb2e…84a3`) está en `SHA256SUMS.dss`.
+- El reporte de código `0` de la tabla se generó con un archivo de política byte a byte idéntico a ese.
+- Los hallazgos sin categoría siguen en el reporte y en los artefactos como pendientes de revisión. No desaparecen. Los reportes y sus huellas SHA-256 están en [`docs/evidencias/vulnminer-2.1.1-local/`](docs/evidencias/vulnminer-2.1.1-local/). Un resultado `0` no garantiza la ausencia de vulnerabilidades; las pruebas de cada etapa complementan el análisis.
+
+Las 34 pruebas de los controles del pipeline (`.github/devsecops/tests`) pasaron en Windows con Python 3.12. Se omitieron 3 que requieren un reporte real local que no se guarda en Git.
+
 ## Documentación del primer parcial
 
 ## 1. Equipo de Desarrollo y Distribución de Responsabilidades
 
 El proyecto ha sido diseñado e implementado siguiendo una arquitectura de microservicios REST autónomos, desacoplados e independientes bajo los enfoques **Zero Trust (NIST SP 800-207)**, **Secure by Design (ISO/IEC 27034)** y **Shift Left Security (ASVS 5.0)**:
 
-| ?rea | Rol en el Proyecto | Componente Asignado | Tecnologías Principales |
+| Área | Rol en el Proyecto | Componente Asignado | Tecnologías Principales |
 | :--- | :--- | :--- | :--- |
 | **AUTH** | Desarrollador Backend AUTH | **Microservicio AUTH (`ms-users-nestjs/`)** | NestJS, TypeORM, PostgreSQL, Argon2id, RS256 |
 | **API STEGO** | Desarrollador Backend STEGO (Persona 1) | **Ingestión, Validación y RBAC (`stego-ms/`)** | Node.js, Express, Multer, Sharp, Crypto, Axios |
@@ -261,7 +291,7 @@ Los comandos de esta sección corresponden a la entrega original. Usa la [guía 
 
 1. **Clonar el repositorio**:
    ```bash
-   git clone https://github.com/arielll669/Proyecto_P2_DSS.git
+   git clone https://github.com/JuDav-093/Proyecto-Integrador-Parcial-II.git
    cd Proyecto_P2_DSS
    ```
 
@@ -329,3 +359,7 @@ npm run dev
 - **Matriz de Riesgos y Controles**: [stego-ms/docs/matriz-riesgos-stego.md](file:///stego-ms/docs/matriz-riesgos-stego.md)
 - **Fundamentos del Detector LSB y Calibración**: [stego-ms/docs/teoria-esteganografia.md](file:///stego-ms/docs/teoria-esteganografia.md)
 - **Generación de muestras de prueba** [Guía de reproducción](stego-ms/samples/README.md).
+
+- ## Validación del pipeline DevSecOps
+
+Verificación inicial de la ejecución automatizada de los controles de integración continua.

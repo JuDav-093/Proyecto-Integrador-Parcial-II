@@ -1,6 +1,6 @@
 # Puesta en servicio de GitHub Actions para DSS
 
-Esta guía describe la configuración y las verificaciones remotas del repositorio privado `arielll669/Proyecto_P2_DSS`. El [ensayo de políticas](evaluacion-politica-vulnminer.md) confirma que la política activa devuelve `1` sobre el árbol DSS evaluado.
+Esta guía describe la configuración y las verificaciones remotas del repositorio privado `JuDav-093/Proyecto-Integrador-Parcial-II`. El [ensayo de políticas](evaluacion-politica-vulnminer.md) confirma que la política activa devuelve `1` sobre el árbol DSS evaluado.
 
 ## Requisitos previos y responsables
 
@@ -16,7 +16,7 @@ El SHA es público como identificador, pero su **integridad** decide qué códig
 
 ## 1. Crear la base revisada y la referencia de confianza
 
-1. Usar `arielll669/Proyecto_P2_DSS` y sus runners de GitHub Actions dentro del alcance académico autorizado. [Distribución autorizada](#distribución-de-vulnminer).
+1. Usar `JuDav-093/Proyecto-Integrador-Parcial-II` y sus runners de GitHub Actions dentro del alcance académico autorizado. [Distribución autorizada](#distribución-de-vulnminer).
 2. Preparar un commit base auditado a partir del trabajo ya implementado. Incluir el workflow, las pruebas y código de aplicación, los scripts y archivos de despliegue revisados y el `.github/CODEOWNERS` real. Mantener `security/` fuera de los árboles candidatos. Seleccionar las rutas al preparar el commit y revisar su contenido, incluidos archivos ignorados, artefactos del proveedor y credenciales excluidas. Si los insumos de análisis se incorporan por primera vez, hacerlo solo en la referencia de confianza autorizada.
 3. A partir de ese punto de arranque crear `dev`, `test` y `main` en el repositorio oficial. Si `main` ya contiene historial publicado, preservar ese historial y acordar cómo incorporar la base revisada. Crear las ramas faltantes desde el commit aprobado común y comprobar sus SHAs antes de aceptar PR. El equipo debe autorizar la publicación inicial y la ventana de bootstrap. El flujo habitual se abre después de activar las reglas básicas de las tres ramas.
 4. Preparar una rama de confianza, por ejemplo `ci-trusted`, distinta de las tres ramas de producto. Partir del commit revisado y añadir a esa rama solamente los insumos autorizados de `security/`. Mantener coincidentes, byte a byte, las rutas protegidas que coteja `verify_trusted_controls` en el candidato y en la referencia. Entre ellas están `.github/`, `CODEOWNERS`, `scripts/`, `gateway/`, Compose, Dockerfiles, manifiestos, lockfiles y suites protegidas. Actualizar controles mediante revisiones coordinadas en la fuente y el producto.
@@ -36,7 +36,7 @@ En `Settings → Rules → Rulesets` crear una regla de rama que solo incluya `d
 | Método de integración | Usar merge commit. Mantiene correspondencia con el árbol de prueba de dos padres que verifica DSS. No exigir historial lineal a estas ramas. |
 | Checks | Exigir el job **`DevSecOps Gate`**, con la fuente de estado esperada cuando sea elegible, y **Require branches to be up to date before merging**. |
 
-El archivo [CODEOWNERS](../.github/CODEOWNERS) asigna la revisión a `@arielll669` y `@MartinCordero7` y debe quedar id?ntico en las ramas base y en la referencia de confianza. Para PR del propio responsable, la revisi?n exigida requiere otra cuenta autorizada con permisos de escritura y propiedad sobre las rutas afectadas. Las reglas de propiedad deben cubrir `.github/CODEOWNERS`, `.github/workflows/`, los scripts de controles, configuraciones de ejecución y `security/`. Los cambios a CODEOWNERS requieren revisión de los propietarios de la rama base. [Reglas de protección](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) · [Selección de la versión de CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners#codeowners-and-forks).
+El archivo [CODEOWNERS](../.github/CODEOWNERS) asigna la revisión a `@arielll669` y `@MartinCordero7` y debe quedar idéntico en las ramas base y en la referencia de confianza. Para PR del propio responsable, la revisión exigida requiere otra cuenta autorizada con permisos de escritura y propiedad sobre las rutas afectadas. Las reglas de propiedad deben cubrir `.github/CODEOWNERS`, `.github/workflows/`, los scripts de controles, configuraciones de ejecución y `security/`. Los cambios a CODEOWNERS requieren revisión de los propietarios de la rama base. [Reglas de protección](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) · [Selección de la versión de CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners#codeowners-and-forks).
 
 Validar E11 antes de dar por demostrada la prohibición de push directo. GitHub documenta que algunas configuraciones de protección aceptan un merge preparado localmente si coincide con el merge del PR y cumple sus requisitos. El workflow de ruleset agrega la obligación de la ejecución asociada al PR. `Restrict updates` con bypass vacío puede también impedir integraciones legítimas. Comprobar por separado la integración autorizada y el rechazo de actualizaciones directas. [Protección y actualizaciones de ramas](https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-a-pull-request-before-merging).
 
@@ -83,7 +83,7 @@ Para E08 y E09, los ensayos remotos deben usar un entorno autorizado y evidencia
 
 ## Distribución de VULNMINER
 
-Los [avisos del proveedor](https://github.com/arielll669/Proyecto_P2_DSS/blob/ci-trusted/security/LICENSES.md) identifican al Laboratorio Software Seguro ESPE como autor indicado. La autorización de distribución y ejecución cubre VULNMINER 2.1.0, los modelos 2.0.1, el wheel, la política, las dependencias y demás artefactos necesarios en este repositorio privado y sus runners para el proyecto académico. Se mantienen los avisos y las obligaciones de terceros.
+Los [avisos del proveedor](https://github.com/JuDav-093/Proyecto-Integrador-Parcial-II/blob/ci-trusted/security/LICENSES.md) identifican al Laboratorio Software Seguro ESPE como autor indicado. La autorización de distribución y ejecución cubre VULNMINER 2.1.0, los modelos 2.0.1, el wheel, la política, las dependencias y demás artefactos necesarios en este repositorio privado y sus runners para el proyecto académico. Se mantienen los avisos y las obligaciones de terceros.
 
 Conservar el bundle en `ci-trusted`, verificar sus manifiestos y limitar el acceso y la retención de los reportes conforme al alcance académico. Instalar las dependencias desde el origen con las versiones y los hashes fijados.
 

@@ -25,6 +25,46 @@ env:
   VULNMINER_PYTHON_VERSION: '3.12.12'
 
 jobs:
+  validate-vulnminer-candidate:
+    name: Validar candidato VULNMINER 2.1.1 en Ubuntu
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feature/vulnminer-2.1.1-product' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Obtener candidato revisable
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: feature/vulnminer-2.1.1-snapshot
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12.12'
+      - name: Verificar SHA-256 del wheel candidato
+        run: echo "1ed0628e0f0c813805137f181c54a1f08d93a22a4c73976ccebd1d4aacfe8f35  candidate/security/vulnminer-2.1.1-py3-none-any.whl" | sha256sum --check --strict
+      - name: Instalar VULNMINER y dependencias bloqueadas por hash
+        run: |
+          python -m venv "$RUNNER_TEMP/vulnminer-venv"
+          PY="$RUNNER_TEMP/vulnminer-venv/bin/python"
+          "$PY" -I -m pip --isolated install --no-index --no-deps candidate/security/vulnminer-2.1.1-py3-none-any.whl
+          "$PY" -I -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes \
+            -r candidate/security/requirements-ci.lock -r candidate/security/report-validation.lock
+          "$PY" -I -m pip check
+      - name: Generar ejemplos Ubuntu de salida 0, 1 y 2
+        run: |
+          "$RUNNER_TEMP/vulnminer-venv/bin/python" -I -B \
+            candidate/security/ci-validation/tools/generar_evidencia_ubuntu.py \
+            --output "$RUNNER_TEMP/vulnminer-2.1.1-ubuntu"
+      - name: Conservar evidencias del runner
+        if: ${{ always() }}
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: vulnminer-2.1.1-ubuntu-${{ github.run_id }}
+          path: ${{ runner.temp }}/vulnminer-2.1.1-ubuntu/
+          if-no-files-found: warn
+          retention-days: 14
   branches:
     name: Validación de ramas DSS
     runs-on: ubuntu-24.04
