@@ -77,13 +77,14 @@ class ReportTests(unittest.TestCase):
 
 class DeliveryTests(unittest.TestCase):
     def test_http_transport_sends_plain_text_to_fixed_host(self):
-        with patch('telegram_notice.HTTPSConnection') as https:
-            connection = https.return_value.__enter__.return_value
+        with patch('telegram_notice.HTTPSConnection', autospec=True) as https:
+            connection = https.return_value
             response = connection.getresponse.return_value
             response.status = 200
             response.read.return_value = b'{}'
             self.assertEqual(post_telegram(TOKEN, CHAT, 'Aviso de prueba'), (200, b'{}'))
         https.assert_called_once_with('api.telegram.org', timeout=8)
+        connection.close.assert_called_once_with()
         method, path, body, headers = connection.request.call_args.args
         self.assertEqual((method, path, headers),
                          ('POST', f'/bot{TOKEN}/sendMessage', {'Content-Type': 'application/json'}))

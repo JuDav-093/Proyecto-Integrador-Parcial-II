@@ -1,6 +1,7 @@
 """Validate and summarize DSS findings, then send plain text to Telegram."""
 
 from collections import Counter
+from contextlib import closing
 from dataclasses import dataclass
 from http.client import HTTPSConnection, HTTPException
 import json
@@ -10,9 +11,11 @@ from time import sleep
 
 from control import ControlError, PullRequest, require, sha
 from evidence import EPHEMERAL_HEX, PRIVATE_DATA
+from security_control import VERSION
 
 
-POLICY_SHA256 = 'fcf96a659b422709f083ca45c72fdd6234bc01794755591a1dc3d5f00de6b538'
+# Huella de security-policy-dss.yml, la política que aplica el control DSS.
+POLICY_SHA256 = '5a02eb2eb8df94c7934d58df0059c817cf475c17e2bc77d46d755350aa9684a3'
 MODELS = {'binary_classifier.joblib': '957e2c1d289ef641fe351d944fa21dcb556dc88a3d84a0de239ba7bbf3d604ff',
           'multilabel_classifier.joblib': '9aa9d9390d9bca16b40813ec2c9f26abe486bcc17cd9dfa496ab7b13fe729850'}
 MAX_REPORT = 8 * 1024 * 1024
@@ -114,7 +117,7 @@ def validate_report(context, label, report):
                 'base_sha': context.pr.base.commit, 'run_id': str(context.run_id),
                 'head_sha': context.merge if label == 'merge' else context.pr.head.commit,
                 'mode': 'incremental' if context.pr.stage == 'dev' else 'full',
-                'vulnminer_version': '2.1.0', 'model_version': '2.0.1', 'model_artifact_sha256': MODELS}
+                'vulnminer_version': VERSION, 'model_version': '2.0.1', 'model_artifact_sha256': MODELS}
     require(all(metadata.get(key) == value for key, value in expected.items())
             and type(metadata.get('policy')) is dict and metadata['policy'].get('sha256') == POLICY_SHA256,
             'El reporte no coincide con la ejecución, el PR, el modelo o la política')
@@ -183,7 +186,7 @@ def message_for(context, reports):
 def post_telegram(token, chat, message):
     payload = json.dumps({'chat_id': int(chat), 'text': message,
                           'link_preview_options': {'is_disabled': True}}, ensure_ascii=False).encode('utf-8')
-    with HTTPSConnection('api.telegram.org', timeout=8) as connection:
+    with closing(HTTPSConnection('api.telegram.org', timeout=8)) as connection:
         connection.request('POST', f'/bot{token}/sendMessage', payload, {'Content-Type': 'application/json'})
         response = connection.getresponse()
         return response.status, response.read(MAX_TELEGRAM_RESPONSE + 1)
